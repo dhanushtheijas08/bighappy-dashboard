@@ -1,0 +1,466 @@
+{
+    "status": "success",
+    "message": "Metrics retrieved successfully",
+    "data": {
+        "package_metrics": [
+            {
+                "package_id": 101,
+                "package_name": "ISI Sunrise Q1 Campaign",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 5234,
+                        "clicks": 62,
+                        "qr_clicks": 9,
+                        "vcr": 68.5,
+                        "time_spent": 245,
+                        "ssp_spend": 52.3,
+                        "ssp_impressions": 4187,
+                        "revenue": 78.5
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 5189,
+                        "clicks": 58,
+                        "qr_clicks": 7,
+                        "vcr": 71.2,
+                        "time_spent": 238,
+                        "ssp_spend": 49.8,
+                        "ssp_impressions": 4151,
+                        "revenue": 74.2
+                    },
+                    {
+                        "date": "2026-01-17",
+                        "impressions": 5312,
+                        "clicks": 71,
+                        "qr_clicks": 11,
+                        "vcr": 65.8,
+                        "time_spent": 267,
+                        "ssp_spend": 55.4,
+                        "ssp_impressions": 4250,
+                        "revenue": 83.1
+                    },
+                    {
+                        "date": "2026-01-18",
+                        "impressions": 5278,
+                        "clicks": 65,
+                        "qr_clicks": 8,
+                        "vcr": 69.3,
+                        "time_spent": 251,
+                        "ssp_spend": 53.2,
+                        "ssp_impressions": 4222,
+                        "revenue": 79.8
+                    }
+                ]
+            },
+            {
+                "package_id": 102,
+                "package_name": "Healthcare Brand Awareness",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 3456,
+                        "clicks": 41,
+                        "qr_clicks": 5,
+                        "vcr": 62.3,
+                        "time_spent": 178,
+                        "ssp_spend": 34.6,
+                        "ssp_impressions": 2765,
+                        "revenue": 51.8
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 3389,
+                        "clicks": 38,
+                        "qr_clicks": 4,
+                        "vcr": 65.1,
+                        "time_spent": 172,
+                        "ssp_spend": 32.9,
+                        "ssp_impressions": 2711,
+                        "revenue": 50.8
+                    },
+                    {
+                        "date": "2026-01-17",
+                        "impressions": 3512,
+                        "clicks": 47,
+                        "qr_clicks": 7,
+                        "vcr": 59.8,
+                        "time_spent": 191,
+                        "ssp_spend": 36.2,
+                        "ssp_impressions": 2810,
+                        "revenue": 54.1
+                    }
+                ]
+            }
+        ],
+        "placement_metrics": [
+            {
+                "placement_id": 201,
+                "placement_name": "Homepage Hero Banner",
+                "dsp_provider": "Xandr",
+                "deal_id": 301,
+                "deal_name": "Premium Health Q1",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 3128,
+                        "clicks": 42,
+                        "qr_clicks": 6,
+                        "vcr": 72.3,
+                        "time_spent": 142,
+                        "ssp_spend": 31.3,
+                        "ssp_impressions": 2502,
+                        "revenue": 46.9
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 3089,
+                        "clicks": 38,
+                        "qr_clicks": 5,
+                        "vcr": 74.8,
+                        "time_spent": 137,
+                        "ssp_spend": 30.9,
+                        "ssp_impressions": 2471,
+                        "revenue": 46.3
+                    }
+                ]
+            },
+            {
+                "placement_id": 202,
+                "placement_name": "In-Feed Video",
+                "dsp_provider": "Trade Desk",
+                "deal_id": 302,
+                "deal_name": "Video Reach Deal",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 2234,
+                        "clicks": 28,
+                        "qr_clicks": 4,
+                        "vcr": 68.2,
+                        "time_spent": 198,
+                        "ssp_spend": 22.3,
+                        "ssp_impressions": 1787,
+                        "revenue": 33.5
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 2189,
+                        "clicks": 25,
+                        "qr_clicks": 3,
+                        "vcr": 71.5,
+                        "time_spent": 190,
+                        "ssp_spend": 21.9,
+                        "ssp_impressions": 1751,
+                        "revenue": 32.8
+                    },
+                    {
+                        "date": "2026-01-17",
+                        "impressions": 2312,
+                        "clicks": 33,
+                        "qr_clicks": 5,
+                        "vcr": 64.7,
+                        "time_spent": 211,
+                        "ssp_spend": 23.1,
+                        "ssp_impressions": 1850,
+                        "revenue": 34.7
+                    },
+                    {
+                        "date": "2026-01-18",
+                        "impressions": 2278,
+                        "clicks": 30,
+                        "qr_clicks": 4,
+                        "vcr": 67.8,
+                        "time_spent": 204,
+                        "ssp_spend": 22.8,
+                        "ssp_impressions": 1822,
+                        "revenue": 34.2
+                    }
+                ]
+            },
+            {
+                "placement_id": 203,
+                "placement_name": "Sidebar Display",
+                "dsp_provider": "Xandr",
+                "deal_id": 303,
+                "deal_name": "Display Network Deal",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 1656,
+                        "clicks": 19,
+                        "qr_clicks": 2,
+                        "vcr": 54.3,
+                        "time_spent": 87,
+                        "ssp_spend": 16.6,
+                        "ssp_impressions": 1325,
+                        "revenue": 24.8
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 1589,
+                        "clicks": 16,
+                        "qr_clicks": 1,
+                        "vcr": 58.1,
+                        "time_spent": 79,
+                        "ssp_spend": 15.9,
+                        "ssp_impressions": 1271,
+                        "revenue": 23.8
+                    }
+                ]
+            }
+        ],
+        "creative_metrics": [
+            {
+                "creative_id": 401,
+                "creative_name": "Video Ad 30s – Spring",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 2834,
+                        "clicks": 37,
+                        "qr_clicks": 6,
+                        "vcr": 74.2,
+                        "time_spent": 228,
+                        "ssp_spend": 28.3,
+                        "ssp_impressions": 2267,
+                        "revenue": 42.5
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 2789,
+                        "clicks": 33,
+                        "qr_clicks": 5,
+                        "vcr": 77.5,
+                        "time_spent": 221,
+                        "ssp_spend": 27.9,
+                        "ssp_impressions": 2231,
+                        "revenue": 41.8
+                    },
+                    {
+                        "date": "2026-01-17",
+                        "impressions": 2912,
+                        "clicks": 44,
+                        "qr_clicks": 8,
+                        "vcr": 70.1,
+                        "time_spent": 241,
+                        "ssp_spend": 29.1,
+                        "ssp_impressions": 2330,
+                        "revenue": 43.7
+                    }
+                ]
+            },
+            {
+                "creative_id": 402,
+                "creative_name": "Static Banner 300x250 – Healthcare",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 2256,
+                        "clicks": 29,
+                        "qr_clicks": 3,
+                        "vcr": 46.2,
+                        "time_spent": 98,
+                        "ssp_spend": 22.6,
+                        "ssp_impressions": 1805,
+                        "revenue": 33.8
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 2211,
+                        "clicks": 25,
+                        "qr_clicks": 2,
+                        "vcr": 48.9,
+                        "time_spent": 90,
+                        "ssp_spend": 22.1,
+                        "ssp_impressions": 1769,
+                        "revenue": 33.2
+                    },
+                    {
+                        "date": "2026-01-17",
+                        "impressions": 2334,
+                        "clicks": 33,
+                        "qr_clicks": 5,
+                        "vcr": 44.1,
+                        "time_spent": 104,
+                        "ssp_spend": 23.3,
+                        "ssp_impressions": 1867,
+                        "revenue": 35
+                    }
+                ]
+            },
+            {
+                "creative_id": 403,
+                "creative_name": "Animated Leaderboard 728x90",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 1800,
+                        "clicks": 22,
+                        "qr_clicks": 2,
+                        "vcr": 51.2,
+                        "time_spent": 78,
+                        "ssp_spend": 18,
+                        "ssp_impressions": 1440,
+                        "revenue": 27
+                    }
+                ]
+            }
+        ],
+        "targeting_metrics": [
+            {
+                "targeting_applied": "Health Enthusiasts 35-54",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 3912,
+                        "clicks": 52,
+                        "qr_clicks": 8,
+                        "vcr": 67.4,
+                        "time_spent": 215,
+                        "ssp_spend": 39.1,
+                        "ssp_impressions": 3130,
+                        "revenue": 58.7
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 3845,
+                        "clicks": 47,
+                        "qr_clicks": 7,
+                        "vcr": 70.2,
+                        "time_spent": 206,
+                        "ssp_spend": 38.5,
+                        "ssp_impressions": 3076,
+                        "revenue": 57.7
+                    }
+                ]
+            },
+            {
+                "targeting_applied": "In-Market Healthcare",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 2812,
+                        "clicks": 37,
+                        "qr_clicks": 5,
+                        "vcr": 61.8,
+                        "time_spent": 158,
+                        "ssp_spend": 28.1,
+                        "ssp_impressions": 2250,
+                        "revenue": 42.2
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 2745,
+                        "clicks": 33,
+                        "qr_clicks": 4,
+                        "vcr": 64.6,
+                        "time_spent": 151,
+                        "ssp_spend": 27.5,
+                        "ssp_impressions": 2196,
+                        "revenue": 41.2
+                    }
+                ]
+            },
+            {
+                "targeting_applied": "Premium Content Readers",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 1878,
+                        "clicks": 24,
+                        "qr_clicks": 3,
+                        "vcr": 57.9,
+                        "time_spent": 112,
+                        "ssp_spend": 18.8,
+                        "ssp_impressions": 1502,
+                        "revenue": 28.2
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 1811,
+                        "clicks": 21,
+                        "qr_clicks": 2,
+                        "vcr": 60.7,
+                        "time_spent": 104,
+                        "ssp_spend": 18.1,
+                        "ssp_impressions": 1449,
+                        "revenue": 27.2
+                    }
+                ]
+            }
+        ],
+        "format_metrics": [
+            {
+                "format": "VIDEO",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 4712,
+                        "clicks": 59,
+                        "qr_clicks": 9,
+                        "vcr": 72.3,
+                        "time_spent": 298,
+                        "ssp_impressions": 3770,
+                        "revenue": 70.7
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 4645,
+                        "clicks": 54,
+                        "qr_clicks": 7,
+                        "vcr": 75.1,
+                        "time_spent": 289,
+                        "ssp_impressions": 3716,
+                        "revenue": 69.7
+                    }
+                ]
+            },
+            {
+                "format": "DISPLAY",
+                "metrics": [
+                    {
+                        "date": "2026-01-15",
+                        "impressions": 3978,
+                        "clicks": 44,
+                        "qr_clicks": 5,
+                        "vcr": 48.2,
+                        "time_spent": 128,
+                        "ssp_impressions": 3182,
+                        "revenue": 59.7
+                    },
+                    {
+                        "date": "2026-01-16",
+                        "impressions": 3911,
+                        "clicks": 39,
+                        "qr_clicks": 4,
+                        "vcr": 51,
+                        "time_spent": 120,
+                        "ssp_impressions": 3129,
+                        "revenue": 58.7
+                    },
+                    {
+                        "date": "2026-01-17",
+                        "impressions": 4044,
+                        "clicks": 50,
+                        "qr_clicks": 7,
+                        "vcr": 45.6,
+                        "time_spent": 140,
+                        "ssp_impressions": 3235,
+                        "revenue": 60.7
+                    },
+                    {
+                        "date": "2026-01-18",
+                        "impressions": 4010,
+                        "clicks": 46,
+                        "qr_clicks": 5,
+                        "vcr": 48.5,
+                        "time_spent": 133,
+                        "ssp_impressions": 3208,
+                        "revenue": 60.2
+                    }
+                ]
+            }
+        ]
+    }
+}
