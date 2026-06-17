@@ -8,9 +8,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useValues } from "../../lib/data-transforms";
-import { ChartZoomControls, PerformanceBrush } from "./ChartZoomControls";
-import { PerformanceChartTooltip } from "./PerformanceChartTooltip";
+import { useValues } from "@/lib/data-transforms";
+import { ChartZoomControls, PerformanceBrush } from "@/components/performance-analytics/ChartZoomControls";
+import { PerformanceChartTooltip } from "@/components/performance-analytics/PerformanceChartTooltip";
 
 const formatCountAxisTick = (value: number) => {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(0)}M`;
@@ -35,7 +35,11 @@ export const PerformanceChart = () => {
 
   if (isLoading) {
     return (
-      <div className="flex h-[360px] items-center justify-center rounded-lg border border-[#d7dced] bg-[#f7f9fd] text-sm font-medium text-[#5a6289]">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex h-[360px] items-center justify-center rounded-lg border border-[#d7dced] bg-[#f7f9fd] text-sm font-medium text-[#5a6289]"
+      >
         Loading performance analytics...
       </div>
     );
@@ -43,7 +47,10 @@ export const PerformanceChart = () => {
 
   if (error) {
     return (
-      <div className="flex h-[360px] items-center justify-center rounded-lg border border-[#f1c7c7] bg-[#fff3f3] text-sm text-[#9f3a3a]">
+      <div
+        role="alert"
+        className="flex h-[360px] items-center justify-center rounded-lg border border-[#f1c7c7] bg-[#fff3f3] text-sm text-[#9f3a3a]"
+      >
         {error}
       </div>
     );
@@ -51,7 +58,10 @@ export const PerformanceChart = () => {
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[360px] items-center justify-center rounded-lg border border-dashed border-[#cdccda] text-sm text-[#5a6289]">
+      <div
+        role="status"
+        className="flex h-[360px] items-center justify-center rounded-lg border border-dashed border-[#cdccda] text-sm text-[#5a6289]"
+      >
         No performance data for the selected filters.
       </div>
     );
@@ -74,12 +84,13 @@ export const PerformanceChart = () => {
         onZoomOut,
         onBrushChange,
       }) => (
-        <div className="w-full space-y-3 pt-2">
+        <section className="w-full space-y-3 pt-2" aria-label="Performance trend chart">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onZoomIn}
               disabled={!canZoomIn}
+              aria-label="Zoom in chart"
               className="rounded-md border border-[#2f416d] px-4 py-1.5 text-sm font-medium text-[#2f416d] transition hover:bg-[#eef3ff] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Zoom in
@@ -88,13 +99,17 @@ export const PerformanceChart = () => {
               type="button"
               onClick={onZoomOut}
               disabled={!canZoomOut}
+              aria-label="Zoom out chart"
               className="rounded-md border border-[#2f416d] px-4 py-1.5 text-sm font-medium text-[#2f416d] transition hover:bg-[#eef3ff] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Zoom out
             </button>
           </div>
 
-          <div className="h-[400px] w-full">
+          <figure
+            className="h-[400px] w-full"
+            aria-label="Performance analytics chart with selectable metrics"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
@@ -210,8 +225,8 @@ export const PerformanceChart = () => {
                 )}
               </ComposedChart>
             </ResponsiveContainer>
-          </div>
-        </div>
+          </figure>
+        </section>
       )}
     </ChartZoomControls>
   );

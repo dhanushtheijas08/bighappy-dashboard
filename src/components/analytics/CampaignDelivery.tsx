@@ -1,9 +1,9 @@
 import { ChartNoAxesColumnDecreasingIcon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
-import { IconBadge } from "./IconBadge";
-import { DELIVERY_DATA } from "../../lib/conts";
-import { DeliveryChart } from "./DeliveryChart";
-import { formatNumber, percentageFinder } from "../../lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
+import { IconBadge } from "@/components/analytics/IconBadge";
+import { DELIVERY_DATA } from "@/lib/conts";
+import { DeliveryChart } from "@/components/analytics/DeliveryChart";
+import { formatNumber, percentageFinder } from "@/lib/utils";
 const data = [
   {
     name: DELIVERY_DATA.DELIVERED_LABEL,

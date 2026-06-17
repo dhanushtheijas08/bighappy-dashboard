@@ -1,5 +1,5 @@
-import { formatSummaryValue } from "../../lib/data-transforms";
-import type { ChartDataPoint, ChartMetricConfig } from "./types";
+import { formatSummaryValue } from "@/lib/data-transforms";
+import type { ChartDataPoint, ChartMetricConfig } from "@/components/performance-analytics/types";
 
 type PerformanceChartTooltipProps = {
   active?: boolean;
@@ -22,12 +22,15 @@ export const PerformanceChartTooltip = ({
   const breakdown = point.breakdown ?? [];
 
   return (
-    <div className="min-w-[260px] rounded-lg border border-[#e3e7ef] bg-white px-4 py-3 shadow-lg">
+    <div
+      role="tooltip"
+      className="min-w-[260px] rounded-lg border border-[#e3e7ef] bg-white px-4 py-3 shadow-lg"
+    >
       <p className="mb-3 text-sm font-semibold text-[#2e3563]">{point.label}</p>
 
-      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
+      <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1" aria-label="Metric values">
         {metricConfigs.map((metric) => (
-          <div key={metric.key} className="flex items-center gap-2 text-sm">
+          <li key={metric.key} className="flex items-center gap-2 text-sm">
             <span
               className="size-2.5 shrink-0 rounded-sm"
               style={{ backgroundColor: metric.color }}
@@ -36,9 +39,9 @@ export const PerformanceChartTooltip = ({
             <span className="font-semibold text-[#2e3563]">
               {formatSummaryValue(metric.type, Number(point[metric.key] ?? 0))}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {showBreakdown && breakdown.length > 0 && (
         <div className="space-y-2 border-t border-[#e8eef7] pt-3">

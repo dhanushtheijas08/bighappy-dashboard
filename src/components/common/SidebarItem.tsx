@@ -1,5 +1,5 @@
-import { cn } from "../../lib/utils";
-import { Link } from "./Link";
+import { cn } from "@/lib/utils";
+import { Link } from "@/components/common/Link";
 
 export const SidebarItem = ({
   href,

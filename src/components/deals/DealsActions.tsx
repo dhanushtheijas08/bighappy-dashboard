@@ -5,8 +5,8 @@ import {
   PencilIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { DEAL_STATUS_OPTIONS, STATUS_OPTIONS } from "../../lib/conts";
-import { cn } from "../../lib/utils";
+import { DEAL_STATUS_OPTIONS, STATUS_OPTIONS } from "@/lib/conts";
+import { cn } from "@/lib/utils";
 
 type DealsActionsProps = {
   isExpanded: boolean;

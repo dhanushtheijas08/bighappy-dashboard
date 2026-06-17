@@ -5,8 +5,8 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import type { IOBudgetChart } from "../../lib/conts";
-import { cn, formatNumber, percentageFinder } from "../../lib/utils";
+import type { IOBudgetChart } from "@/lib/conts";
+import { cn, formatNumber, percentageFinder } from "@/lib/utils";
 
 type BudgetChartProps = {
   chart: IOBudgetChart;

@@ -1,9 +1,9 @@
 import { ChartNoAxesColumnDecreasingIcon, EyeIcon } from "lucide-react";
-import { TrendIndicator } from "./TrendIndicator";
-import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
-import { IMPRESSIONSDATA } from "../../lib/conts";
-import { formatNumber } from "../../lib/utils";
-import { IconBadge } from "./IconBadge";
+import { TrendIndicator } from "@/components/analytics/TrendIndicator";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
+import { IMPRESSIONSDATA } from "@/lib/conts";
+import { formatNumber } from "@/lib/utils";
+import { IconBadge } from "@/components/analytics/IconBadge";
 
 export const ImpressionsCard = () => {
   return (

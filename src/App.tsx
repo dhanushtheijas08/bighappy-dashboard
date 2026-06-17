@@ -1,8 +1,8 @@
-import { AnalyticsSection } from "./components/analytics/AnalyticsSection";
-import { Deals } from "./components/deals/Deals";
-import { Header } from "./components/common/Header";
-import { PerformanceSection } from "./components/performance-analytics/PerformanceSection";
-import { Sidebar } from "./components/common/Sidebar";
+import { AnalyticsSection } from "@/components/analytics/AnalyticsSection";
+import { Deals } from "@/components/deals/Deals";
+import { Header } from "@/components/common/Header";
+import { PerformanceSection } from "@/components/performance-analytics/PerformanceSection";
+import { Sidebar } from "@/components/common/Sidebar";
 
 function App() {
   return (

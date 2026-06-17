@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { cn } from "../../lib/utils";
-import { DealDetailItem } from "./DealDetailItem";
-import { DEAL_DETAILS, DEAL_HEADER } from "../../lib/conts";
-import { DealsActions } from "./DealsActions";
+import { cn } from "@/lib/utils";
+import { DealDetailItem } from "@/components/deals/DealDetailItem";
+import { DEAL_DETAILS, DEAL_HEADER } from "@/lib/conts";
+import { DealsActions } from "@/components/deals/DealsActions";
 
 export const Deals = () => {
   const [isExpanded, setIsExpanded] = useState(true);

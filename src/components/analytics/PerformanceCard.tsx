@@ -1,9 +1,9 @@
 import { ActivityIcon, ChartNoAxesColumnDecreasingIcon } from "lucide-react";
-import { PerformanceMetric } from "./PerformanceMetric";
-import { TrendIndicator } from "./TrendIndicator";
-import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
-import { IconBadge } from "./IconBadge";
-import { PERFORMANCE_DATA } from "../../lib/conts";
+import { PerformanceMetric } from "@/components/analytics/PerformanceMetric";
+import { TrendIndicator } from "@/components/analytics/TrendIndicator";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
+import { IconBadge } from "@/components/analytics/IconBadge";
+import { PERFORMANCE_DATA } from "@/lib/conts";
 
 export const PerformanceCard = () => {
   return (

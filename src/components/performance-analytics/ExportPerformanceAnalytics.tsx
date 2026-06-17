@@ -1,4 +1,4 @@
-import { data } from "../../lib/conts";
+import { data } from "@/lib/conts";
 
 const downloadPerformanceData = () => {
   const serializedData = JSON.stringify(data, null, 2);
@@ -20,6 +20,7 @@ export const ExportPerformanceAnalytics = () => {
       type="button"
       onClick={downloadPerformanceData}
       className="w-full rounded bg-[#2e3563] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 sm:w-auto"
+      aria-label="Export performance analytics data"
     >
       Export
     </button>

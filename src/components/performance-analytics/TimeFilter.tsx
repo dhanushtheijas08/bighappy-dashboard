@@ -1,9 +1,9 @@
 import { useSearchParams } from "react-router-dom";
 import { ChevronDownIcon } from "lucide-react";
-import { DateRangePicker } from "./DateRangePicker";
-import type { TimeType } from "./types";
-import { TIME_TYPE_OPTIONS } from "../../lib/conts";
-import { sortDateRange } from "../../lib/utils";
+import { DateRangePicker } from "@/components/performance-analytics/DateRangePicker";
+import type { TimeType } from "@/components/performance-analytics/types";
+import { TIME_TYPE_OPTIONS } from "@/lib/conts";
+import { sortDateRange } from "@/lib/utils";
 
 const VALID_TIME_TYPES = new Set(
   TIME_TYPE_OPTIONS.map((option) => option.value),
@@ -80,7 +80,10 @@ export const TimeFilter = () => {
   };
 
   return (
-    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+    <section
+      aria-label="Time controls"
+      className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap"
+    >
       <div className="relative w-full sm:w-auto">
         <label
           htmlFor="time-filter"
@@ -103,7 +106,10 @@ export const TimeFilter = () => {
             </option>
           ))}
         </select>
-        <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-[#5a6289]" />
+        <ChevronDownIcon
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-[#5a6289]"
+        />
       </div>
 
       {timeType === "range" && (
@@ -114,6 +120,6 @@ export const TimeFilter = () => {
           onClear={handleRangeClear}
         />
       )}
-    </div>
+    </section>
   );
 };

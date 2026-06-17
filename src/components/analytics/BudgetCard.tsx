@@ -1,7 +1,7 @@
 import { ChartPieIcon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
-import { FilterChip } from "./FilterChip";
-import { IconBadge } from "./IconBadge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
+import { FilterChip } from "@/components/analytics/FilterChip";
+import { IconBadge } from "@/components/analytics/IconBadge";
 
 type BudgetCardProps = {
   children: React.ReactNode;

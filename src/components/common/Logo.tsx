@@ -1,6 +1,6 @@
-import primaryLogo from "../../assets/primary-logo.svg";
-import secondaryLogo from "../../assets/secondary-logo.png";
-import { Link } from "./Link";
+import primaryLogo from "@/assets/primary-logo.svg";
+import secondaryLogo from "@/assets/secondary-logo.png";
+import { Link } from "@/components/common/Link";
 
 export const Logo = () => {
   return (

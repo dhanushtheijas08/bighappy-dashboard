@@ -1,8 +1,8 @@
 import { isAfter, isBefore, parseISO } from "date-fns";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { DERIVED_METRICS, METRICS_DATA_MAPPING } from "./conts";
-import { usePerformanceContext } from "../context/usePerformanceContext";
+import { DERIVED_METRICS, METRICS_DATA_MAPPING } from "@/lib/conts";
+import { usePerformanceContext } from "@/context/usePerformanceContext";
 import type {
   CreativeItem,
   FormatItem,
@@ -11,7 +11,7 @@ import type {
   PerformanceDataSet,
   PlacementItem,
   TargetingItem,
-} from "../components/performance-analytics/types";
+} from "@/components/performance-analytics/types";
 
 export type PerformanceData = PerformanceDataSet;
 type MetricsEntity =

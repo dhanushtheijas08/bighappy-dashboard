@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { data, type PerformanceDataSet } from "../lib/conts";
+import { data, type PerformanceDataSet } from "@/lib/conts";
 
 const PERFORMANCE_DATA_DELAY_MS = 2_000;
 const PERFORMANCE_DATA_ERROR_MESSAGE = "Failed to load performance data.";

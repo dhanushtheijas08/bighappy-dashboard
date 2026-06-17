@@ -7,9 +7,9 @@ import {
   TargetIcon,
   type LucideIcon,
 } from "lucide-react";
-import { type IOBudgetMetric } from "../../lib/conts";
-import { formatCurrency } from "../../lib/utils";
-import { TrendIndicator } from "./TrendIndicator";
+import { type IOBudgetMetric } from "@/lib/conts";
+import { formatCurrency } from "@/lib/utils";
+import { TrendIndicator } from "@/components/analytics/TrendIndicator";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   target: TargetIcon,

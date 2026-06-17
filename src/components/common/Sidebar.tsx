@@ -1,8 +1,8 @@
 import { ChevronLeftIcon } from "lucide-react";
 import { useState } from "react";
-import { SIDEBAR_ITEMS } from "../../lib/conts";
-import { cn } from "../../lib/utils";
-import { SidebarItem } from "./SidebarItem";
+import { SIDEBAR_ITEMS } from "@/lib/conts";
+import { cn } from "@/lib/utils";
+import { SidebarItem } from "@/components/common/SidebarItem";
 
 export const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);

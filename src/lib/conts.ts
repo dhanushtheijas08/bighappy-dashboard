@@ -1,9 +1,9 @@
-import uLogo from "../assets/u-logo.svg";
-import sampleData from "../data/sample-data.json";
+import uLogo from "@/assets/u-logo.svg";
+import sampleData from "@/data/sample-data.json";
 import type {
   PerformanceDataResponse,
   PerformanceDataSet,
-} from "../components/performance-analytics/types";
+} from "@/components/performance-analytics/types";
 
 export const data = sampleData as PerformanceDataResponse;
 export type { PerformanceDataResponse, PerformanceDataSet };

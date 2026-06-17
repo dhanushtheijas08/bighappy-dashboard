@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { DEAL_BUDGET_DATA } from "../../lib/conts";
-import { cn } from "../../lib/utils";
-import { BudgetCard } from "./BudgetCard";
-import { BudgetChart } from "./BudgetChart";
-import { BudgetMetricRow } from "./BudgetMetricRow";
+import { DEAL_BUDGET_DATA } from "@/lib/conts";
+import { cn } from "@/lib/utils";
+import { BudgetCard } from "@/components/analytics/BudgetCard";
+import { BudgetChart } from "@/components/analytics/BudgetChart";
+import { BudgetMetricRow } from "@/components/analytics/BudgetMetricRow";
 export const DealBudget = () => {
   const [isExpanded, setIsExpanded] = useState(true);
 

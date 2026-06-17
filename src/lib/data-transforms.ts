@@ -3,8 +3,8 @@ import {
   METRICS_DATA_MAPPING,
   METRICS_TYPE,
   PERFORMANCE_DATA_MAPPING,
-} from "./conts";
-import { usePerformanceContext } from "../context/usePerformanceContext";
+} from "@/lib/conts";
+import { usePerformanceContext } from "@/context/usePerformanceContext";
 
 import {
   endOfDay,
@@ -34,7 +34,7 @@ import type {
   TargetingItem,
   PerformanceFilters,
   TimeType,
-} from "../components/performance-analytics/types";
+} from "@/components/performance-analytics/types";
 
 type MetricsEntity =
   | PackageItem

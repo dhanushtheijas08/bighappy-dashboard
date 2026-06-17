@@ -1,8 +1,8 @@
-import { CampaignDelivery } from "./CampaignDelivery";
-import { DealBudget } from "./DealBudget";
-import { ImpressionsCard } from "./ImpressionsCard";
-import { IOBudget } from "./IOBudget";
-import { PerformanceCard } from "./PerformanceCard";
+import { CampaignDelivery } from "@/components/analytics/CampaignDelivery";
+import { DealBudget } from "@/components/analytics/DealBudget";
+import { ImpressionsCard } from "@/components/analytics/ImpressionsCard";
+import { IOBudget } from "@/components/analytics/IOBudget";
+import { PerformanceCard } from "@/components/analytics/PerformanceCard";
 
 export const AnalyticsSection = () => {
   return (

@@ -5,7 +5,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { formatNumber } from "../../lib/utils";
+import { formatNumber } from "@/lib/utils";
 
 type DeliveryChartDataSeries = {
   name: string;

@@ -1,45 +1,43 @@
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 
-type CardProps = React.HTMLAttributes<HTMLDivElement>;
+type CardProps = React.HTMLAttributes<HTMLElement>;
 
-export function Card({ className, ...props }: CardProps) {
+export const Card = ({ className, ...props }: CardProps) => {
   return (
-    <div
+    <section
       className={cn("bg-secondary flex flex-col h-full rounded-xl", className)}
       {...props}
     />
   );
-}
+};
 
-export function CardHeader({
+export const CardHeader = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: React.HTMLAttributes<HTMLElement>) => {
   return (
-    <div
+    <header
       className={cn("flex items-center gap-2.5 p-6", className)}
       {...props}
     />
   );
-}
+};
 
-export function CardTitle({
+export const CardTitle = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+}: React.HTMLAttributes<HTMLHeadingElement>) => {
   return (
     <h3
-      role="heading"
-      aria-level={3}
       className={cn("font-semibold leading-none tracking-tight", className)}
       {...props}
     />
   );
-}
+};
 
-export function CardContent({
+export const CardContent = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: React.HTMLAttributes<HTMLDivElement>) => {
   return <div className={cn("p-6 pt-0", className)} {...props} />;
-}
+};

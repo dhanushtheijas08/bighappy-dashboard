@@ -1,22 +1,32 @@
-import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
-import { DimensionFilterChips } from "./DimensionFilterChips";
-import { ExportPerformanceAnalytics } from "./ExportPerformanceAnalytics";
-import { MetricsFilter } from "./MetricsFilter";
-import { MetricSummary } from "./MetricSummary";
-import { PerformanceChart } from "./PerformanceChart";
-import { TimeFilter } from "./TimeFilter";
-import { PerformanceContextProvider } from "../../context/usePerformanceContext";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
+import { DimensionFilterChips } from "@/components/performance-analytics/DimensionFilterChips";
+import { ExportPerformanceAnalytics } from "@/components/performance-analytics/ExportPerformanceAnalytics";
+import { MetricsFilter } from "@/components/performance-analytics/MetricsFilter";
+import { MetricSummary } from "@/components/performance-analytics/MetricSummary";
+import { PerformanceChart } from "@/components/performance-analytics/PerformanceChart";
+import { TimeFilter } from "@/components/performance-analytics/TimeFilter";
+import { PerformanceContextProvider } from "@/context/usePerformanceContext";
 
 export const PerformanceSection = () => {
   return (
     <PerformanceContextProvider>
-      <Card className="mt-4 min-h-screen">
+      <Card
+        className="mt-4"
+        aria-labelledby="performance-analytics-title"
+      >
         <CardHeader className="flex-wrap items-start justify-between gap-3 p-4 sm:p-6">
-          <CardTitle className="text-xl font-bold text-[#2e3563] sm:text-2xl">
+          <CardTitle
+            id="performance-analytics-title"
+            className="text-xl font-bold text-[#2e3563] sm:text-2xl"
+          >
             Performance Analytics
           </CardTitle>
 
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-3">
+          <div
+            role="toolbar"
+            aria-label="Performance analytics controls"
+            className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-3"
+          >
             <TimeFilter />
             <MetricsFilter />
             <ExportPerformanceAnalytics />

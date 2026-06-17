@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import { DEFAULT_METRICS, METRIC_CATEGORIES } from "../../lib/conts";
+import { DEFAULT_METRICS, METRIC_CATEGORIES } from "@/lib/conts";
 
 const ALL_METRIC_OPTIONS = METRIC_CATEGORIES.flatMap(
   (category) => category.options,
@@ -15,6 +15,7 @@ type MetricsMultiSelectProps = {
 const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listboxId = useId();
 
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -96,6 +97,11 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
           }}
           onFocus={handleInputFocus}
           className="min-w-0 flex-1 bg-transparent text-sm text-[#2e3563] outline-none"
+          role="combobox"
+          aria-label="Metrics"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? listboxId : undefined}
+          aria-autocomplete="list"
         />
 
         {(search || value.length > 0) && (
@@ -105,15 +111,21 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
             className="ml-2 shrink-0 text-[#6b7280] hover:text-[#2e3563]"
             aria-label="Clear metrics"
           >
-            <X className="size-4" />
+            <X className="size-4" aria-hidden="true" />
           </button>
         )}
       </div>
 
       {isOpen && (
-        <div className="absolute z-50 mt-1 w-full overflow-hidden rounded border border-[#e5e7eb] bg-white shadow-lg">
+        <div
+          id={listboxId}
+          role="listbox"
+          aria-label="Metric options"
+          aria-multiselectable="true"
+          className="absolute z-50 mt-1 w-full overflow-hidden rounded border border-[#e5e7eb] bg-white shadow-lg"
+        >
           {filteredCategories.map((category, categoryIndex) => (
-            <div key={category.title}>
+            <section key={category.title} aria-label={category.title}>
               {categoryIndex > 0 && (
                 <div className="border-t border-[#e5e7eb]" />
               )}
@@ -133,6 +145,8 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
                     onClick={() => toggleOption(option.value)}
                     onMouseEnter={() => setHoveredValue(option.value)}
                     onMouseLeave={() => setHoveredValue(null)}
+                    role="option"
+                    aria-selected={isSelected}
                     className={`flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left text-sm text-[#111827] ${
                       isSelected
                         ? "bg-[#eef2fb]"
@@ -162,11 +176,11 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
                   </button>
                 );
               })}
-            </div>
+            </section>
           ))}
 
           {filteredCategories.length === 0 && (
-            <div className="px-3 py-4 text-sm text-[#9ca3af]">
+            <div role="status" className="px-3 py-4 text-sm text-[#9ca3af]">
               No metrics found
             </div>
           )}
