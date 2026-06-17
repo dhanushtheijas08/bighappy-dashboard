@@ -26,10 +26,10 @@ export const BudgetMetricRow = ({ icon, label, val, type }: IOBudgetMetric) => {
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-2">
-        <span className="flex size-5 shrink-0 items-center justify-center text-[#5a6289]">
+        <span className="flex size-5 shrink-0 items-center justify-center text-text-secondary">
           <Icon className="size-4" strokeWidth={2.25} />
         </span>
-        <span className="truncate text-xs font-medium text-[#5a6289] sm:text-sm">
+        <span className="truncate text-xs font-medium text-text-secondary sm:text-sm">
           {label}
         </span>
       </div>
@@ -40,7 +40,7 @@ export const BudgetMetricRow = ({ icon, label, val, type }: IOBudgetMetric) => {
           dir="left"
         />
       ) : (
-        <span className="shrink-0 text-xs font-semibold text-[#2e3563] sm:text-sm">
+        <span className="shrink-0 text-xs font-semibold text-text-primary sm:text-sm">
           {formatCurrency(val)}
         </span>
       )}

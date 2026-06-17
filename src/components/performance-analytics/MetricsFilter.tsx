@@ -80,12 +80,12 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
     <div ref={containerRef} className="relative w-full sm:w-[280px]">
       <label
         htmlFor="metrics-filter-input"
-        className="absolute -top-2 left-2.5 z-10 bg-white px-1 text-[10px] font-semibold text-[#2e3563]"
+        className="absolute -top-2 left-2.5 z-10 bg-white px-1 text-[10px] font-semibold text-text-primary"
       >
         Metrics
       </label>
 
-      <div className="flex min-h-10 items-center rounded border border-[#2e3563] bg-white px-3 py-2">
+      <div className="flex min-h-10 items-center rounded border border-text-primary bg-white px-3 py-2">
         <input
           ref={inputRef}
           id="metrics-filter-input"
@@ -96,7 +96,7 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
             setIsOpen(true);
           }}
           onFocus={handleInputFocus}
-          className="min-w-0 flex-1 bg-transparent text-sm text-[#2e3563] outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm text-text-primary outline-none"
           role="combobox"
           aria-label="Metrics"
           aria-expanded={isOpen}
@@ -108,7 +108,7 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
           <button
             type="button"
             onClick={handleClear}
-            className="ml-2 shrink-0 text-[#6b7280] hover:text-[#2e3563]"
+            className="ml-2 shrink-0 text-text-muted hover:text-text-primary"
             aria-label="Clear metrics"
           >
             <X className="size-4" aria-hidden="true" />
@@ -122,15 +122,15 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
           role="listbox"
           aria-label="Metric options"
           aria-multiselectable="true"
-          className="absolute z-50 mt-1 w-full overflow-hidden rounded border border-[#e5e7eb] bg-white shadow-lg"
+          className="absolute z-50 mt-1 w-full overflow-hidden rounded border border-border-soft bg-white shadow-lg"
         >
           {filteredCategories.map((category, categoryIndex) => (
             <section key={category.title} aria-label={category.title}>
               {categoryIndex > 0 && (
-                <div className="border-t border-[#e5e7eb]" />
+                <div className="border-t border-border-soft" />
               )}
 
-              <div className="px-3 pb-1 pt-2 text-xs font-medium text-[#9ca3af]">
+              <div className="px-3 pb-1 pt-2 text-xs font-medium text-text-muted">
                 {category.title}
               </div>
 
@@ -147,19 +147,19 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
                     onMouseLeave={() => setHoveredValue(null)}
                     role="option"
                     aria-selected={isSelected}
-                    className={`flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left text-sm text-[#111827] ${
+                    className={`flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left text-sm text-text-strong ${
                       isSelected
-                        ? "bg-[#eef2fb]"
+                        ? "bg-surface-soft"
                         : isHovered
-                          ? "bg-[#f3f4f6]"
+                          ? "bg-surface-neutral"
                           : "bg-white"
                     }`}
                   >
                     <span
                       className={`flex size-4 shrink-0 items-center justify-center rounded-sm border ${
                         isSelected
-                          ? "border-[#2e3563] bg-[#2e3563]"
-                          : "border-[#d1d5db] bg-white"
+                          ? "border-text-primary bg-text-primary"
+                          : "border-border-default bg-white"
                       }`}
                     >
                       {isSelected && (
@@ -180,7 +180,7 @@ const MetricsMultiSelect = ({ value, onChange }: MetricsMultiSelectProps) => {
           ))}
 
           {filteredCategories.length === 0 && (
-            <div role="status" className="px-3 py-4 text-sm text-[#9ca3af]">
+            <div role="status" className="px-3 py-4 text-sm text-text-muted">
               No metrics found
             </div>
           )}

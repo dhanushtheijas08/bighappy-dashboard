@@ -20,7 +20,7 @@ export const SidebarItem = ({
       title={isCollapsed ? label : undefined}
       aria-label={isCollapsed ? label : undefined}
       className={cn(
-        "flex items-center gap-2 px-3 py-2 text-sm font-semibold text-[#2e3563] no-underline hover:bg-gray-100/80 border-b border-[#cdccda]",
+        "flex items-center gap-2 px-3 py-2 text-sm font-semibold text-text-primary no-underline hover:bg-gray-100/80 border-b border-border-default",
         isLast && "border-b-0",
       )}
     >

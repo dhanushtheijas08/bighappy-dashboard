@@ -25,16 +25,16 @@ type BudgetTooltipProps = {
 const BudgetTooltip = ({ data }: BudgetTooltipProps) => {
   if (!data) return null;
   return (
-    <div className="rounded-xl border border-[#e3e7ef] bg-white px-3 py-2.5 shadow-md">
+    <div className="rounded-xl border border-border-soft bg-white px-3 py-2.5 shadow-md">
       <div className="flex items-baseline gap-2">
         <span
           className="mb-1.5 block size-2.5 shrink-0 rounded-sm"
           style={{ backgroundColor: data.color }}
         />
-        <span className="text-lg font-bold text-[#2e3563]">
+        <span className="text-lg font-bold text-text-primary">
           {formatNumber(data.amount)}
         </span>
-        <span className="text-sm text-[#9aa3b8]">{data.value}%</span>
+        <span className="text-sm text-text-muted">{data.value}%</span>
       </div>
     </div>
   );
@@ -48,7 +48,7 @@ export const BudgetChart = ({ chart }: BudgetChartProps) => {
     {
       value: percentage,
       amount: (Number(percentage) / 100) * MAX * 1000,
-      color: "#5B9DFF",
+      color: "var(--color-chart-blue)",
       fill: "url(#ioBudgetGradient)",
     },
   ];
@@ -74,8 +74,8 @@ export const BudgetChart = ({ chart }: BudgetChartProps) => {
                   x2="100%"
                   y2="0%"
                 >
-                  <stop offset="0%" stopColor="#DCEBFF" />
-                  <stop offset="100%" stopColor="#5B9DFF" />
+                  <stop offset="0%" stopColor="var(--color-surface-soft)" />
+                  <stop offset="100%" stopColor="var(--color-chart-blue)" />
                 </linearGradient>
               </defs>
 
@@ -85,7 +85,7 @@ export const BudgetChart = ({ chart }: BudgetChartProps) => {
                 dataKey="value"
                 fill="url(#ioBudgetGradient)"
                 cornerRadius={20}
-                background={{ fill: "#EEF2F7" }}
+                background={{ fill: "var(--color-surface-muted)" }}
               />
 
               <Tooltip
@@ -99,10 +99,10 @@ export const BudgetChart = ({ chart }: BudgetChartProps) => {
       </div>
 
       <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-1/2 z-0 flex flex-col items-center">
-        <span className="font-bold leading-none text-[#2e3563]">{VALUE}k</span>
+        <span className="font-bold leading-none text-text-primary">{VALUE}k</span>
       </div>
 
-      <div className="pointer-events-none absolute flex w-full items-center justify-between text-xs font-medium text-[#5a6289] bottom-0 px-8">
+      <div className="pointer-events-none absolute flex w-full items-center justify-between text-xs font-medium text-text-secondary bottom-0 px-8">
         <span>{MIN}</span>
         <span>{MAX}k</span>
       </div>

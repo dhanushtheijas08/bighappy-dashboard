@@ -23,7 +23,7 @@ export const BudgetCard = ({
         <div className="flex items-center gap-2.5">
           <IconBadge>
             <ChartPieIcon
-              className="size-4 text-[#2e3563]"
+              className="size-4 text-text-primary"
               strokeWidth={2.25}
             />
           </IconBadge>

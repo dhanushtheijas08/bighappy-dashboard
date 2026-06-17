@@ -91,7 +91,7 @@ export const DimensionFilterBadge = ({
         }}
         className={cn(
           "capitalize flex items-center gap-2 px-2.5 py-1 text-sm rounded-md",
-          isActive ? "bg-[#2e3563] text-white" : "bg-primary",
+          isActive ? "bg-text-primary text-white" : "bg-primary",
           isDisabled && "cursor-not-allowed opacity-50",
         )}
         aria-haspopup="menu"
@@ -109,7 +109,7 @@ export const DimensionFilterBadge = ({
       {isActive && (
         <button
           type="button"
-          className="ml-1 rounded p-1 text-[#2e3563] hover:bg-[#eef2fb]"
+          className="ml-1 rounded p-1 text-text-primary hover:bg-surface-soft"
           onClick={clearFilter}
           aria-label={`Clear ${name.split("_")[0]} filter`}
         >
@@ -122,7 +122,7 @@ export const DimensionFilterBadge = ({
           id={menuId}
           role="menu"
           aria-label={`${name.split("_")[0]} options`}
-          className="absolute top-8 left-1 z-10 rounded-md border border-[#cdccda] bg-white shadow-xs"
+          className="absolute top-8 left-1 z-10 rounded-md border border-border-default bg-white shadow-xs"
         >
           {data.map((item: PerformanceData[keyof PerformanceData][number]) => {
             const itemRecord = item as Record<string, unknown>;
@@ -137,15 +137,15 @@ export const DimensionFilterBadge = ({
                 role="menuitemcheckbox"
                 aria-checked={isSelected}
                 className={cn(
-                  "flex w-full items-start gap-2.5 px-3 py-2 text-left text-sm hover:bg-[#f5f7fa]",
+                  "flex w-full items-start gap-2.5 px-3 py-2 text-left text-sm hover:bg-surface-hover",
                 )}
               >
                 <span
                   className={cn(
                     "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors",
                     isSelected
-                      ? "border-[#2e3563] bg-[#2e3563]"
-                      : "border-[#cdccda]",
+                      ? "border-text-primary bg-text-primary"
+                      : "border-border-default",
                   )}
                 >
                   {isSelected && (

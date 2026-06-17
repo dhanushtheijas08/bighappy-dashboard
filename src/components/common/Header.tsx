@@ -18,12 +18,12 @@ export const Header = () => {
                 className="relative rounded-full p-2 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
               >
                 <BellIcon
-                  className="size-5 text-[#2e3563] fill-[#2e3563] sm:size-6"
+                  className="size-5 text-text-primary fill-text-primary sm:size-6"
                   aria-hidden="true"
                 />
 
                 <span
-                  className="absolute right-1 top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full border border-white bg-[#F55252] px-1 text-[8px] font-bold text-white"
+                  className="absolute right-1 top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full border border-white bg-danger px-1 text-[8px] font-bold text-white"
                   aria-hidden="true"
                 >
                   66
@@ -38,15 +38,15 @@ export const Header = () => {
                 className="flex flex-col gap-0.5 p-2.5 px-4 rounded-full transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
               >
                 <span
-                  className="size-1 rounded-full bg-[#cdccda]"
+                  className="size-1 rounded-full bg-border-default"
                   aria-hidden="true"
                 />
                 <span
-                  className="size-1 rounded-full bg-[#cdccda]"
+                  className="size-1 rounded-full bg-border-default"
                   aria-hidden="true"
                 />
                 <span
-                  className="size-1 rounded-full bg-[#cdccda]"
+                  className="size-1 rounded-full bg-border-default"
                   aria-hidden="true"
                 />
               </button>

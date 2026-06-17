@@ -21,10 +21,10 @@ export const PerformanceMetric = ({
         className,
       )}
     >
-      <p className="text-[11px] font-medium leading-tight text-[#5a6289] sm:text-xs">
+      <p className="text-[11px] font-medium leading-tight text-text-secondary sm:text-xs">
         {label}
       </p>
-      <p className="mt-1 text-base font-bold leading-tight text-[#2e3563] sm:text-lg">
+      <p className="mt-1 text-base font-bold leading-tight text-text-primary sm:text-lg">
         {value}
       </p>
     </div>

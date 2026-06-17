@@ -8,11 +8,11 @@ export const MetricSummary = () => {
       <div className="flex flex-wrap gap-3" aria-live="polite">
         <div
           aria-hidden="true"
-          className="h-[88px] min-w-[160px] flex-1 animate-pulse rounded-lg bg-[#edf0f7]"
+          className="h-[88px] min-w-[160px] flex-1 animate-pulse rounded-lg bg-surface-soft"
         />
         <div
           aria-hidden="true"
-          className="h-[88px] min-w-[160px] flex-1 animate-pulse rounded-lg bg-[#edf0f7]"
+          className="h-[88px] min-w-[160px] flex-1 animate-pulse rounded-lg bg-surface-soft"
         />
       </div>
     );
@@ -22,7 +22,7 @@ export const MetricSummary = () => {
     return (
       <div
         role="alert"
-        className="rounded-md border border-[#f1c7c7] bg-[#fff3f3] px-3 py-2 text-sm text-[#9f3a3a]"
+        className="rounded-md border border-border-danger bg-danger-bg px-3 py-2 text-sm text-danger"
       >
         {error}
       </div>
@@ -46,12 +46,12 @@ export const MetricSummary = () => {
               className="size-2.5 shrink-0 rounded-sm"
               style={{ backgroundColor: metric.color }}
             />
-            <span className="text-sm font-medium text-[#5a6289]">
+            <span className="text-sm font-medium text-text-secondary">
               {metric.label}
             </span>
           </div>
 
-          <p className="text-2xl font-bold text-[#2e3563]">
+          <p className="text-2xl font-bold text-text-primary">
             {formatSummaryValue(metric.type, metric.value)}
           </p>
         </li>

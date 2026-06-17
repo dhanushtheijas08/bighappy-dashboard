@@ -20,14 +20,14 @@ export const Sidebar = () => {
         aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         onClick={() => setIsCollapsed((prev) => !prev)}
         className={cn(
-          "flex w-full border-b border-[#cdccda] py-2.5 px-3",
+          "flex w-full border-b border-border-default py-2.5 px-3",
           isCollapsed ? "justify-center" : "justify-end",
         )}
       >
         <span className="rounded-lg p-1 hover:bg-gray-100/80">
           <ChevronLeftIcon
             className={cn(
-              "size-4 text-[#2e3563] transition-transform duration-300",
+              "size-4 text-text-primary transition-transform duration-300",
               isCollapsed && "rotate-180",
             )}
             aria-hidden="true"

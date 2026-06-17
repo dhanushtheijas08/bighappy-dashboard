@@ -38,7 +38,7 @@ export const PerformanceChart = () => {
       <div
         role="status"
         aria-live="polite"
-        className="flex h-[360px] items-center justify-center rounded-lg border border-[#d7dced] bg-[#f7f9fd] text-sm font-medium text-[#5a6289]"
+        className="flex h-[360px] items-center justify-center rounded-lg border border-border-soft bg-surface-empty text-sm font-medium text-text-secondary"
       >
         Loading performance analytics...
       </div>
@@ -49,7 +49,7 @@ export const PerformanceChart = () => {
     return (
       <div
         role="alert"
-        className="flex h-[360px] items-center justify-center rounded-lg border border-[#f1c7c7] bg-[#fff3f3] text-sm text-[#9f3a3a]"
+        className="flex h-[360px] items-center justify-center rounded-lg border border-border-danger bg-danger-bg text-sm text-danger"
       >
         {error}
       </div>
@@ -60,7 +60,7 @@ export const PerformanceChart = () => {
     return (
       <div
         role="status"
-        className="flex h-[360px] items-center justify-center rounded-lg border border-dashed border-[#cdccda] text-sm text-[#5a6289]"
+        className="flex h-[360px] items-center justify-center rounded-lg border border-dashed border-border-default text-sm text-text-secondary"
       >
         No performance data for the selected filters.
       </div>
@@ -91,7 +91,7 @@ export const PerformanceChart = () => {
               onClick={onZoomIn}
               disabled={!canZoomIn}
               aria-label="Zoom in chart"
-              className="rounded-md border border-[#2f416d] px-4 py-1.5 text-sm font-medium text-[#2f416d] transition hover:bg-[#eef3ff] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-md border border-brand px-4 py-1.5 text-sm font-medium text-brand transition hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-50"
             >
               Zoom in
             </button>
@@ -100,7 +100,7 @@ export const PerformanceChart = () => {
               onClick={onZoomOut}
               disabled={!canZoomOut}
               aria-label="Zoom out chart"
-              className="rounded-md border border-[#2f416d] px-4 py-1.5 text-sm font-medium text-[#2f416d] transition hover:bg-[#eef3ff] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-md border border-brand px-4 py-1.5 text-sm font-medium text-brand transition hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-50"
             >
               Zoom out
             </button>
@@ -116,7 +116,7 @@ export const PerformanceChart = () => {
                 margin={{ top: 12, right: 24, left: 8, bottom: 28 }}
               >
                 <CartesianGrid
-                  stroke="#e8eef7"
+                  stroke="var(--color-surface-soft)"
                   strokeDasharray="0"
                   vertical={false}
                 />
@@ -125,7 +125,7 @@ export const PerformanceChart = () => {
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#5a6289", fontSize: 12 }}
+                  tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
                   dy={8}
                   interval="preserveStartEnd"
                 />
@@ -136,13 +136,13 @@ export const PerformanceChart = () => {
                     orientation="left"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#5a6289", fontSize: 12 }}
+                    tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
                     tickFormatter={formatCountAxisTick}
                     label={{
                       value: "Count",
                       angle: -90,
                       position: "insideLeft",
-                      fill: "#5a6289",
+                      fill: "var(--color-text-secondary)",
                       fontSize: 12,
                     }}
                   />
@@ -155,13 +155,13 @@ export const PerformanceChart = () => {
                     axisLine={false}
                     tickLine={false}
                     domain={[0, percentDomainMax]}
-                    tick={{ fill: "#5a6289", fontSize: 12 }}
+                    tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
                     tickFormatter={formatPercentAxisTick}
                     label={{
                       value: "%",
                       angle: 90,
                       position: "insideRight",
-                      fill: "#5a6289",
+                      fill: "var(--color-text-secondary)",
                       fontSize: 12,
                     }}
                   />
@@ -169,7 +169,7 @@ export const PerformanceChart = () => {
 
                 <Tooltip
                   cursor={{
-                    stroke: "#b8bfd4",
+                    stroke: "var(--color-border-default)",
                     strokeWidth: 1,
                     strokeDasharray: "4 4",
                   }}
@@ -204,13 +204,13 @@ export const PerformanceChart = () => {
                     dot={{
                       r: 5,
                       fill: metric.color,
-                      stroke: "#ffffff",
+                      stroke: "var(--color-white)",
                       strokeWidth: 2,
                     }}
                     activeDot={{
                       r: 6,
                       fill: metric.color,
-                      stroke: "#ffffff",
+                      stroke: "var(--color-white)",
                       strokeWidth: 2,
                     }}
                   />

@@ -38,7 +38,7 @@ export const FilterChip = ({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md bg-[#e8eef7] px-2.5 py-1 text-xs font-semibold text-[#2e3563] hover:opacity-90",
+          "inline-flex items-center gap-1.5 rounded-md bg-surface-soft px-2.5 py-1 text-xs font-semibold text-text-primary hover:opacity-90",
           className,
         )}
       >
@@ -47,8 +47,8 @@ export const FilterChip = ({
       </button>
 
       {isOpen && (
-        <div className="absolute left-2 top-full z-50 mt-1 min-w-[140px] rounded-lg border border-[#e3e7ef] bg-white px-4 py-1.5 shadow-md">
-          <p className="text-sm text-[#8a94b0]">{content}</p>
+        <div className="absolute left-2 top-full z-50 mt-1 min-w-[140px] rounded-lg border border-border-soft bg-white px-4 py-1.5 shadow-md">
+          <p className="text-sm text-text-muted">{content}</p>
         </div>
       )}
     </div>

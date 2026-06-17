@@ -140,19 +140,19 @@ export const DateRangePicker = ({
         aria-controls={isOpen ? popoverId : undefined}
         aria-describedby={helperTextId}
         className={cn(
-          "flex min-w-[180px] items-center justify-between gap-2 rounded border border-[#cdccda] bg-white px-3 py-2 text-sm hover:border-[#5a6289]",
-          isOpen && "border-[#2e3563]",
+          "flex min-w-[180px] items-center justify-between gap-2 rounded border border-border-default bg-white px-3 py-2 text-sm hover:border-text-secondary",
+          isOpen && "border-text-primary",
         )}
       >
         <span
           className={cn(
             "truncate text-left",
-            displayValue ? "text-[#2e3563]" : "text-[#cdccda]",
+            displayValue ? "text-text-primary" : "text-border-default",
           )}
         >
           {displayValue || "Date Range"}
         </span>
-        <CalendarIcon className="size-4 shrink-0 text-[#5a6289]" aria-hidden="true" />
+        <CalendarIcon className="size-4 shrink-0 text-text-secondary" aria-hidden="true" />
       </button>
 
       {isOpen && (
@@ -161,19 +161,19 @@ export const DateRangePicker = ({
           role="dialog"
           aria-modal="false"
           aria-label="Select date range"
-          className="absolute right-0 top-full z-50 mt-1 w-[280px] rounded-lg border border-[#cdccda] bg-white p-4 shadow-lg"
+          className="absolute right-0 top-full z-50 mt-1 w-[280px] rounded-lg border border-border-default bg-white p-4 shadow-lg"
         >
           <div className="mb-4 flex items-center justify-between">
             <button
               type="button"
               onClick={() => setViewMonth((month) => subMonths(month, 1))}
               aria-label="Previous month"
-              className="rounded p-1 text-[#5a6289] hover:bg-[#f5f7fa]"
+              className="rounded p-1 text-text-secondary hover:bg-surface-hover"
             >
               <ChevronLeftIcon className="size-4" />
             </button>
 
-            <span className="text-sm font-semibold text-[#2e3563]">
+            <span className="text-sm font-semibold text-text-primary">
               {format(viewMonth, "MMMM yyyy")}
             </span>
 
@@ -181,7 +181,7 @@ export const DateRangePicker = ({
               type="button"
               onClick={() => setViewMonth((month) => addMonths(month, 1))}
               aria-label="Next month"
-              className="rounded p-1 text-[#5a6289] hover:bg-[#f5f7fa]"
+              className="rounded p-1 text-text-secondary hover:bg-surface-hover"
             >
               <ChevronRightIcon className="size-4" />
             </button>
@@ -191,7 +191,7 @@ export const DateRangePicker = ({
             {WEEKDAY_LABELS.map((label) => (
               <span
                 key={label}
-                className="py-1 text-center text-xs font-medium text-[#9ca3af]"
+                className="py-1 text-center text-xs font-medium text-text-muted"
               >
                 {label}
               </span>
@@ -220,12 +220,12 @@ export const DateRangePicker = ({
                     inRange &&
                       !isStart &&
                       !isEnd &&
-                      "bg-[#e8eef7] text-[#2e3563]",
-                    (isStart || isEnd) && "bg-[#2e3563] text-white",
+                      "bg-surface-soft text-text-primary",
+                    (isStart || isEnd) && "bg-text-primary text-white",
                     !inRange &&
                       !isStart &&
                       !isEnd &&
-                      "text-[#2e3563] hover:bg-[#f0f2f8]",
+                      "text-text-primary hover:bg-surface-card",
                   )}
                 >
                   {format(day, "d")}
@@ -235,13 +235,13 @@ export const DateRangePicker = ({
           </div>
 
           <div className="mt-4 flex items-center justify-between">
-            <p id={helperTextId} className="text-xs text-[#9ca3af]">
+            <p id={helperTextId} className="text-xs text-text-muted">
               {helperText}
             </p>
             <button
               type="button"
               onClick={handleClear}
-              className="text-xs font-semibold text-[#2e3563] hover:underline"
+              className="text-xs font-semibold text-text-primary hover:underline"
               aria-label="Clear selected date range"
             >
               Clear

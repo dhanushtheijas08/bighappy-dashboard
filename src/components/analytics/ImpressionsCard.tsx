@@ -10,7 +10,7 @@ export const ImpressionsCard = () => {
     <Card>
       <CardHeader className="flex-wrap gap-2 p-4 sm:p-6">
         <IconBadge>
-          <EyeIcon className="size-4 text-[#1b7a3e]" strokeWidth={2.5} />
+          <EyeIcon className="size-4 text-success" strokeWidth={2.5} />
         </IconBadge>
         <CardTitle className="mr-auto text-sm sm:text-base">
           Impressions
@@ -22,14 +22,14 @@ export const ImpressionsCard = () => {
       </CardHeader>
       <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="leading-none text-2xl font-bold text-[#2e3563] sm:text-3xl">
+          <p className="leading-none text-2xl font-bold text-text-primary sm:text-3xl">
             {formatNumber(IMPRESSIONSDATA.COUNT)}
           </p>
 
           <div className="relative group">
             <button
               type="button"
-              className="rounded-xs bg-[#1d295b] p-0.5"
+              className="rounded-xs bg-brand p-0.5"
               aria-label="Show benchmark info"
             >
               <ChartNoAxesColumnDecreasingIcon
@@ -38,7 +38,7 @@ export const ImpressionsCard = () => {
               />
             </button>
 
-            <p className="absolute left-0 top-full z-10 mt-1 hidden max-w-[220px] rounded-md bg-[#1d295b] px-3 py-2 text-xs font-medium text-white shadow-md group-hover:block group-focus-within:block sm:whitespace-nowrap">
+            <p className="absolute left-0 top-full z-10 mt-1 hidden max-w-[220px] rounded-md bg-brand px-3 py-2 text-xs font-medium text-white shadow-md group-hover:block group-focus-within:block sm:whitespace-nowrap">
               {IMPRESSIONSDATA.BENCHMARK
                 ? formatNumber(IMPRESSIONSDATA.BENCHMARK)
                 : "No benchmark values available."}

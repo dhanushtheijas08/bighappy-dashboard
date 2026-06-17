@@ -74,7 +74,7 @@ export const DealsActions = ({
             <button
               type="button"
               onClick={() => setIsMoreMenuOpen((open) => !open)}
-              className="flex h-9 w-9 items-center justify-center rounded text-[#2e3563] hover:bg-gray-100"
+              className="flex h-9 w-9 items-center justify-center rounded text-text-primary hover:bg-gray-100"
               aria-label="More actions"
               aria-expanded={isMoreMenuOpen}
             >
@@ -82,11 +82,11 @@ export const DealsActions = ({
             </button>
 
             {isMoreMenuOpen && (
-              <div className="absolute right-0 top-full z-50 mt-1 min-w-[180px] overflow-hidden rounded-md border border-[#cdccda] bg-white py-1 shadow-lg">
+              <div className="absolute right-0 top-full z-50 mt-1 min-w-[180px] overflow-hidden rounded-md border border-border-default bg-white py-1 shadow-lg">
                 <button
                   type="button"
                   onClick={() => setIsMoreMenuOpen(false)}
-                  className="flex w-full px-4 py-2.5 text-left text-sm font-semibold text-[#484d58] hover:bg-[#f5f7fa]"
+                  className="flex w-full px-4 py-2.5 text-left text-sm font-semibold text-text-secondary hover:bg-surface-hover"
                 >
                   Sync to OMS
                 </button>
@@ -94,7 +94,7 @@ export const DealsActions = ({
                 <button
                   type="button"
                   onClick={() => setIsMoreMenuOpen(false)}
-                  className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-[#e67e22] hover:bg-[#f5f7fa]"
+                  className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-warning hover:bg-surface-hover"
                 >
                   <PencilIcon className="size-4 shrink-0" />
                   Peach Pod
@@ -107,7 +107,7 @@ export const DealsActions = ({
         <div>
           <label
             htmlFor="deal-completion-status-mobile"
-            className="mb-1 block text-sm font-semibold text-[#2e3563]"
+            className="mb-1 block text-sm font-semibold text-text-primary"
           >
             Status
           </label>
@@ -117,7 +117,7 @@ export const DealsActions = ({
               id="deal-completion-status-mobile"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="h-10 w-full appearance-none rounded border border-[#cdccda] bg-white py-2 pl-3 pr-8 text-sm font-medium text-[#2e3563]"
+              className="h-10 w-full appearance-none rounded border border-border-default bg-white py-2 pl-3 pr-8 text-sm font-medium text-text-primary"
             >
               {STATUS_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -126,14 +126,14 @@ export const DealsActions = ({
               ))}
             </select>
 
-            <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-[#2e3563]" />
+            <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-text-primary" />
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded bg-[#2e3563] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#252b52]"
+            className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded bg-text-primary px-3 text-sm font-semibold text-white transition-colors hover:bg-brand"
           >
             <PencilIcon className="size-4 shrink-0" />
             Edit
@@ -142,7 +142,7 @@ export const DealsActions = ({
           <button
             type="button"
             onClick={onToggleExpanded}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-[#9e9e9e] hover:bg-gray-100"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-neutral hover:bg-gray-100"
             aria-label={
               isExpanded ? "Collapse deal details" : "Expand deal details"
             }
@@ -185,14 +185,14 @@ export const DealsActions = ({
 
         <button
           type="button"
-          className="rounded bg-[#9e9e9e] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8f8f8f]"
+          className="rounded bg-neutral px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral"
         >
           Sync to OMS
         </button>
 
         <button
           type="button"
-          className="flex items-center gap-1.5 rounded border border-[#e67e22] bg-[#f8e4d1] px-2.5 py-1.5 text-sm font-semibold text-[#e67e22]"
+          className="flex items-center gap-1.5 rounded border border-warning bg-warning-bg px-2.5 py-1.5 text-sm font-semibold text-warning"
         >
           <PencilIcon className="size-4" />
           Peach Pod
@@ -201,7 +201,7 @@ export const DealsActions = ({
         <div className="relative min-w-[140px]">
           <label
             htmlFor="deal-completion-status"
-            className="absolute -top-2 left-2 bg-secondary px-1 text-xs font-semibold text-[#2e3563]"
+            className="absolute -top-2 left-2 bg-secondary px-1 text-xs font-semibold text-text-primary"
           >
             Status
           </label>
@@ -210,7 +210,7 @@ export const DealsActions = ({
             id="deal-completion-status"
             value={status}
             onChange={(event) => setStatus(event.target.value)}
-            className="w-full appearance-none rounded border border-[#cdccda] bg-secondary py-2 pl-3 pr-8 text-sm font-medium text-[#2e3563]"
+            className="w-full appearance-none rounded border border-border-default bg-secondary py-2 pl-3 pr-8 text-sm font-medium text-text-primary"
           >
             {STATUS_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -219,12 +219,12 @@ export const DealsActions = ({
             ))}
           </select>
 
-          <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-[#2e3563]" />
+          <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-text-primary" />
         </div>
 
         <button
           type="button"
-          className="flex items-center gap-1.5 rounded bg-[#2e3563] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#252b52]"
+          className="flex items-center gap-1.5 rounded bg-text-primary px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand"
         >
           <PencilIcon className="size-4" />
           Edit
@@ -233,7 +233,7 @@ export const DealsActions = ({
         <button
           type="button"
           onClick={onToggleExpanded}
-          className="rounded p-1 text-[#9e9e9e] hover:bg-gray-100"
+          className="rounded p-1 text-neutral hover:bg-gray-100"
           aria-label={
             isExpanded ? "Collapse deal details" : "Expand deal details"
           }

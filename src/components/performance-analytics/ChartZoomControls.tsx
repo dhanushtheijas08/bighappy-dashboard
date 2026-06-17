@@ -130,8 +130,8 @@ export const PerformanceBrush = ({
       endIndex={endIndex}
       onChange={onChange}
       travellerWidth={10}
-      stroke="#7d88ad"
-      fill="#eaf0ff"
+      stroke="var(--color-text-muted)"
+      fill="var(--color-surface-soft)"
     />
   );
 };

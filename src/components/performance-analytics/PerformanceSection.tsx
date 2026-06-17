@@ -1,4 +1,9 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/common/Card";
 import { DimensionFilterChips } from "@/components/performance-analytics/DimensionFilterChips";
 import { ExportPerformanceAnalytics } from "@/components/performance-analytics/ExportPerformanceAnalytics";
 import { MetricsFilter } from "@/components/performance-analytics/MetricsFilter";
@@ -11,13 +16,13 @@ export const PerformanceSection = () => {
   return (
     <PerformanceContextProvider>
       <Card
-        className="mt-4"
+        className="mt-4 h-auto"
         aria-labelledby="performance-analytics-title"
       >
         <CardHeader className="flex-wrap items-start justify-between gap-3 p-4 sm:p-6">
           <CardTitle
             id="performance-analytics-title"
-            className="text-xl font-bold text-[#2e3563] sm:text-2xl"
+            className="text-xl font-bold text-text-primary sm:text-2xl"
           >
             Performance Analytics
           </CardTitle>

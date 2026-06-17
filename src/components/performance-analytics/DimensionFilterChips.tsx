@@ -37,15 +37,15 @@ export const DimensionFilterChips = () => {
       <div className="flex flex-wrap gap-2 sm:gap-3" aria-live="polite">
         <div
           aria-hidden="true"
-          className="h-8 w-28 animate-pulse rounded-md bg-[#e8eaf3]"
+          className="h-8 w-28 animate-pulse rounded-md bg-surface-soft"
         />
         <div
           aria-hidden="true"
-          className="h-8 w-24 animate-pulse rounded-md bg-[#e8eaf3]"
+          className="h-8 w-24 animate-pulse rounded-md bg-surface-soft"
         />
         <div
           aria-hidden="true"
-          className="h-8 w-32 animate-pulse rounded-md bg-[#e8eaf3]"
+          className="h-8 w-32 animate-pulse rounded-md bg-surface-soft"
         />
       </div>
     );
@@ -55,7 +55,7 @@ export const DimensionFilterChips = () => {
     return (
       <div
         role="alert"
-        className="rounded-md border border-[#f1c7c7] bg-[#fff3f3] px-3 py-2 text-sm text-[#9f3a3a]"
+        className="rounded-md border border-border-danger bg-danger-bg px-3 py-2 text-sm text-danger"
       >
         {error}
       </div>
@@ -86,7 +86,7 @@ export const DimensionFilterChips = () => {
         <button
           type="button"
           onClick={clearAll}
-          className="inline-flex items-center gap-1 text-sm font-medium text-[#5a6289] hover:text-[#2e3563]"
+          className="inline-flex items-center gap-1 text-sm font-medium text-text-secondary hover:text-text-primary"
           aria-label="Clear all dimension filters"
         >
           <XIcon className="size-3.5" aria-hidden="true" />

@@ -20,9 +20,9 @@ export const TrendIndicator = ({
     <span
       className={cn(
         "inline-flex items-center gap-1 text-sm font-medium",
-        isPositive && "text-[#1b7a3e]",
-        isNegative && "text-[#c62828]",
-        !isPositive && !isNegative && "text-[#1b7a3e]",
+        isPositive && "text-success",
+        isNegative && "text-danger",
+        !isPositive && !isNegative && "text-success",
         className,
       )}
     >

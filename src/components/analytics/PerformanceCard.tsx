@@ -10,7 +10,7 @@ export const PerformanceCard = () => {
     <Card>
       <CardHeader className="flex-wrap gap-2 p-4 sm:flex-nowrap sm:p-6">
         <IconBadge>
-          <ActivityIcon className="size-4 text-[#2e3563]" strokeWidth={2.5} />
+          <ActivityIcon className="size-4 text-text-primary" strokeWidth={2.5} />
         </IconBadge>
         <CardTitle className="mr-auto text-sm sm:text-base">
           Performance
@@ -18,7 +18,7 @@ export const PerformanceCard = () => {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            className="rounded-xs bg-[#1d295b] p-0.5"
+            className="rounded-xs bg-brand p-0.5"
             aria-label="Show benchmark info"
           >
             <ChartNoAxesColumnDecreasingIcon

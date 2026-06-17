@@ -1,11 +1,63 @@
 @import "tailwindcss";
 
 :root {
-    --color-primary: #e5effa;
-    --color-secondary: #fefefe;
+  --color-primary: #e5effa;
+  --color-secondary: #fefefe;
+  --color-white: #ffffff;
+
+  --color-text-primary: #2e3563;
+  --color-text-secondary: #5a6289;
+  --color-text-muted: #9ca3af;
+  --color-text-strong: #111827;
+
+  --color-border-default: #cdccda;
+  --color-border-soft: #e3e7ef;
+  --color-border-danger: #f1c7c7;
+
+  --color-surface-soft: #e8eef7;
+  --color-surface-muted: #eef2f7;
+  --color-surface-hover: #f5f7fa;
+  --color-surface-card: #f0f2f8;
+  --color-surface-empty: #f7f9fd;
+  --color-surface-neutral: #f3f4f6;
+
+  --color-brand: #2f416d;
+  --color-success: #1b7a3e;
+  --color-warning: #e67e22;
+  --color-warning-bg: #f8e4d1;
+  --color-danger: #9f3a3a;
+  --color-danger-bg: #fff3f3;
+  --color-neutral: #9e9e9e;
+  --color-chart-blue: #5b9dff;
 }
 
 @theme {
-    --color-primary: var(--color-primary);
-    --color-secondary: var(--color-secondary);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-white: var(--color-white);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-strong: var(--color-text-strong);
+
+  --color-border-default: var(--color-border-default);
+  --color-border-soft: var(--color-border-soft);
+  --color-border-danger: var(--color-border-danger);
+
+  --color-surface-soft: var(--color-surface-soft);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-empty: var(--color-surface-empty);
+  --color-surface-neutral: var(--color-surface-neutral);
+
+  --color-brand: var(--color-brand);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-neutral: var(--color-neutral);
+  --color-chart-blue: var(--color-chart-blue);
 }

@@ -36,7 +36,7 @@ export const CampaignDelivery = () => {
       <CardHeader className="p-4 sm:p-6">
         <IconBadge>
           <ChartNoAxesColumnDecreasingIcon
-            className="size-4 text-[#2e3563]"
+            className="size-4 text-text-primary"
             strokeWidth={4.5}
           />
         </IconBadge>
@@ -56,11 +56,11 @@ export const CampaignDelivery = () => {
                   <span
                     className={`size-2.5 shrink-0 rounded-full ${item.color}`}
                   />
-                  <span className="truncate text-sm font-medium text-[#5a6289]">
+                  <span className="truncate text-sm font-medium text-text-secondary">
                     {item.name}
                   </span>
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-[#2e3563]">
+                <span className="shrink-0 text-sm font-semibold text-text-primary">
                   {formatNumber(item.count)}
                 </span>
               </div>

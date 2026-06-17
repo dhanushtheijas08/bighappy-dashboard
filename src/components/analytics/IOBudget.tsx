@@ -27,12 +27,12 @@ export const IOBudget = () => {
             <BudgetMetricRow key={metric.label} {...metric} />
           ))}
 
-          <div className="border-t border-[#e3e7ef]" />
+          <div className="border-t border-border-soft" />
 
           <button
             type="button"
             onClick={() => setIsExpanded((current) => !current)}
-            className="self-start text-sm font-semibold text-[#2e3563] hover:opacity-80"
+            className="self-start text-sm font-semibold text-text-primary hover:opacity-80"
           >
             {isExpanded ? "See Less" : "See More"}
           </button>
@@ -47,7 +47,7 @@ export const IOBudget = () => {
 
           {isExpanded && (
             <>
-              <div className="border-t border-[#e3e7ef]" />
+              <div className="border-t border-border-soft" />
 
               <div className="flex flex-col gap-1">
                 {IO_BUDGET_DATA.EXPANDED_METRIC_GROUPS[1].map((metric) => (
