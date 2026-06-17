@@ -2,7 +2,7 @@ import { ListFilterIcon, XIcon } from "lucide-react";
 import {
   useFilteredPerformanceData,
   type PerformanceData,
-} from "./utils/filter-performance-data";
+} from "../../lib/filter-performance-data";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { PERFORMANCE_DATA_MAPPING } from "../../lib/conts";
@@ -165,7 +165,8 @@ const Badge = ({ name, data, isDisabled = false }: BadgeProps) => {
 
 export const DimensionFilterChips = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const data = Object.entries(useFilteredPerformanceData());
+  const { filteredData, isLoading, error } = useFilteredPerformanceData();
+  const data = Object.entries(filteredData);
 
   const clearAll = () => {
     setSearchParams((prev) => {
@@ -186,6 +187,24 @@ export const DimensionFilterChips = () => {
     ([, { paramKey }]) =>
       (searchParams.get(paramKey)?.split(",").filter(Boolean) ?? []).length > 0,
   );
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-wrap gap-2 sm:gap-3">
+        <div className="h-8 w-28 animate-pulse rounded-md bg-[#e8eaf3]" />
+        <div className="h-8 w-24 animate-pulse rounded-md bg-[#e8eaf3]" />
+        <div className="h-8 w-32 animate-pulse rounded-md bg-[#e8eaf3]" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-md border border-[#f1c7c7] bg-[#fff3f3] px-3 py-2 text-sm text-[#9f3a3a]">
+        {error}
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-wrap gap-2 sm:gap-3">

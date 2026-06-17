@@ -1,44 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-
-type MetricOption = {
-  label: string;
-  value: string;
-  color: string;
-};
-
-type MetricCategory = {
-  title: string;
-  options: MetricOption[];
-};
-
-const METRIC_CATEGORIES: MetricCategory[] = [
-  {
-    title: "Big Happy Data",
-    options: [
-      { label: "Impressions", value: "impressions", color: "#2e3563" },
-      { label: "Clicks", value: "clicks", color: "#c9a227" },
-      { label: "QR Clicks", value: "qr-clicks", color: "#8b6914" },
-      { label: "CTR", value: "ctr", color: "#f5c842" },
-      { label: "VCR", value: "vcr", color: "#7bc67e" },
-      { label: "Time Spent", value: "time-spent", color: "#4a90e2" },
-    ],
-  },
-  {
-    title: "Third Party Data",
-    options: [
-      { label: "SSP Spend", value: "ssp-spend", color: "#b8b8b8" },
-      { label: "SSP Impressions", value: "ssp-impressions", color: "#4a5568" },
-      { label: "Revenue", value: "revenue", color: "#1a2744" },
-    ],
-  },
-];
+import { DEFAULT_METRICS, METRIC_CATEGORIES } from "../../lib/conts";
 
 const ALL_METRIC_OPTIONS = METRIC_CATEGORIES.flatMap(
   (category) => category.options,
 );
-const DEFAULT_METRICS = ["impressions", "ctr"];
 
 type MetricsMultiSelectProps = {
   value: string[];

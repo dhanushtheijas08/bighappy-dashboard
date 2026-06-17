@@ -54,7 +54,7 @@ export const BudgetChart = ({ chart }: BudgetChartProps) => {
   ];
 
   return (
-    <div className={cn("relative mx-auto w-full max-w-[170px]")}>
+    <div className={cn("relative mx-auto w-full max-w-[170px] max-h-[80px]")}>
       <div className="relative z-10 h-full w-full">
         <div className="aspect-3/2 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -102,7 +102,7 @@ export const BudgetChart = ({ chart }: BudgetChartProps) => {
         <span className="font-bold leading-none text-[#2e3563]">{VALUE}k</span>
       </div>
 
-      <div className="pointer-events-none absolute flex w-full items-center justify-between text-xs font-medium text-[#5a6289] bottom-0 px-2">
+      <div className="pointer-events-none absolute flex w-full items-center justify-between text-xs font-medium text-[#5a6289] bottom-0 px-8">
         <span>{MIN}</span>
         <span>{MAX}k</span>
       </div>

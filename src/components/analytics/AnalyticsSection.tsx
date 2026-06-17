@@ -1,15 +1,12 @@
-import { CampaignDelivery } from "./analytics/CampaignDelivery";
-import { DealBudget } from "./analytics/DealBudget";
-import { ImpressionsCard } from "./analytics/ImpressionsCard";
-import { IOBudget } from "./analytics/IOBudget";
-import { PerformanceCard } from "./analytics/PerformanceCard";
+import { CampaignDelivery } from "./CampaignDelivery";
+import { DealBudget } from "./DealBudget";
+import { ImpressionsCard } from "./ImpressionsCard";
+import { IOBudget } from "./IOBudget";
+import { PerformanceCard } from "./PerformanceCard";
 
 export const AnalyticsSection = () => {
   return (
-    <section
-      className="mt-4"
-      aria-labelledby="analytics-section-heading"
-    >
+    <section className="mt-4" aria-labelledby="analytics-section-heading">
       <h2 id="analytics-section-heading" className="sr-only">
         Campaign analytics overview
       </h2>

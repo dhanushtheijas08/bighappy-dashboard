@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { compareAsc, isValid, parseISO } from "date-fns";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -16,3 +17,23 @@ export const formatCurrency = (value: number) =>
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(value);
+
+export const sortDateRange = (
+  from: string,
+  to: string,
+): { from: string; to: string } => {
+  const fromDate = parseISO(from);
+  const toDate = parseISO(to);
+
+  if (isValid(fromDate) && isValid(toDate)) {
+    if (compareAsc(fromDate, toDate) <= 0) {
+      return { from, to };
+    }
+    return { from: to, to: from };
+  }
+
+  if (from <= to) {
+    return { from, to };
+  }
+  return { from: to, to: from };
+};

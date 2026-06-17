@@ -1,7 +1,7 @@
 import { BellIcon } from "lucide-react";
 import { Logo } from "./Logo";
 
-import uLogo from "../assets/u-logo.svg";
+import uLogo from "../../assets/u-logo.svg";
 
 export const Header = () => {
   return (

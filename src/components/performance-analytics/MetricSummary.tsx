@@ -1,7 +1,24 @@
-import { formatSummaryValue, useValues } from "./utils/data-transforms";
+import { formatSummaryValue, useValues } from "../../lib/data-transforms";
 
 export const MetricSummary = () => {
-  const { summaryMetrics } = useValues();
+  const { summaryMetrics, isLoading, error } = useValues();
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-wrap gap-3">
+        <div className="h-[88px] min-w-[160px] flex-1 animate-pulse rounded-lg bg-[#edf0f7]" />
+        <div className="h-[88px] min-w-[160px] flex-1 animate-pulse rounded-lg bg-[#edf0f7]" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-md border border-[#f1c7c7] bg-[#fff3f3] px-3 py-2 text-sm text-[#9f3a3a]">
+        {error}
+      </div>
+    );
+  }
 
   if (summaryMetrics.length === 0) {
     return null;

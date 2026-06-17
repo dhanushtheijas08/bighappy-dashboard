@@ -1,4 +1,12 @@
 import uLogo from "../assets/u-logo.svg";
+import sampleData from "../data/sample-data.json";
+import type {
+  PerformanceDataResponse,
+  PerformanceDataSet,
+} from "../components/performance-analytics/types";
+
+export const data = sampleData as PerformanceDataResponse;
+export type { PerformanceDataResponse, PerformanceDataSet };
 
 export const SIDEBAR_ITEMS = [
   {
@@ -53,22 +61,57 @@ export const SIDEBAR_ITEMS = [
   },
 ];
 
-export const CampaignDeliveryData = [
+export const DEAL_DETAILS = [
+  { label: "Boostr Deal ID", value: "1999227", isLink: true },
+  { label: "Advertiser", value: "Crexont" },
+  { label: "Agency", value: "Good Apple" },
+  { label: "Deal Dates", value: "01/01/2026-03/31/2026" },
+  { label: "Deal Budget", value: "$26,250" },
+  { label: "IO Dates", value: "01/01/2026-06/30/2026" },
+  { label: "IO Budget", value: "$52,250" },
+  { label: "Type", value: "Managed Service" },
+];
+
+export const DEAL_HEADER = {
+  TITLE: "Crexont_Good Apple_Crexont 2026",
+  DATE_RANGE: "DTC_01/01/2026-03/31/2026",
+};
+
+export const DEAL_STATUS_OPTIONS = [
   {
-    name: "Delivered",
-    value: 91,
-    count: 1_317_004,
-    color: "#5B9DFF",
-    fill: "url(#progressGradient)",
+    value: "live",
+    label: "Live",
+    selectClassName: "bg-[#e6f4ea] text-[#1b7a3e]",
+    iconClassName: "text-[#1b7a3e]",
   },
   {
-    name: "Contracted",
-    value: 9,
-    count: 1_448_704,
-    color: "#EEF2F7",
-    fill: "url(#progressGradient)",
+    value: "draft",
+    label: "Draft",
+    selectClassName: "bg-[#f2f3f7] text-[#6b7280]",
+    iconClassName: "text-[#6b7280]",
+  },
+  {
+    value: "paused",
+    label: "Paused",
+    selectClassName: "bg-[#fff4e5] text-[#b45309]",
+    iconClassName: "text-[#b45309]",
+  },
+  {
+    value: "completed",
+    label: "Completed",
+    selectClassName: "bg-[#eef2ff] text-[#3730a3]",
+    iconClassName: "text-[#3730a3]",
   },
 ];
+
+export const STATUS_OPTIONS = [
+  { value: "100", label: "100%" },
+  { value: "75", label: "75%" },
+  { value: "50", label: "50%" },
+  { value: "25", label: "25%" },
+  { value: "0", label: "0%" },
+];
+
 export const IMPRESSIONSDATA = {
   COUNT: 1_317_004,
   TREND: 6.7,
@@ -119,13 +162,11 @@ export const DELIVERY_DATA = {
   CONTRACTED_COLOR: "#EEF2F7",
 };
 
-export type IOBudgetMetricType = "trend" | "currency";
-
 export type IOBudgetMetric = {
   icon: string;
   label: string;
   val: number;
-  type: IOBudgetMetricType;
+  type: string;
 };
 
 export type IOBudgetChart = {
@@ -140,7 +181,7 @@ export const IO_BUDGET_DATA = {
     VALUE: 132,
     MIN: 0,
     MAX: 172,
-  } satisfies IOBudgetChart,
+  },
   VISIBLE_METRICS: [
     {
       icon: "target",
@@ -154,7 +195,7 @@ export const IO_BUDGET_DATA = {
       val: 95.5,
       type: "trend",
     },
-  ] satisfies IOBudgetMetric[],
+  ],
   EXPANDED_METRIC_GROUPS: [
     [
       {
@@ -196,7 +237,7 @@ export const IO_BUDGET_DATA = {
         type: "currency",
       },
     ],
-  ] satisfies IOBudgetMetric[][],
+  ],
 };
 
 export const DEAL_BUDGET_DATA = {
@@ -205,7 +246,7 @@ export const DEAL_BUDGET_DATA = {
     VALUE: 131,
     MIN: 0,
     MAX: 174,
-  } satisfies IOBudgetChart,
+  },
   VISIBLE_METRICS: [
     {
       icon: "target",
@@ -219,7 +260,7 @@ export const DEAL_BUDGET_DATA = {
       val: 95.5,
       type: "trend",
     },
-  ] satisfies IOBudgetMetric[],
+  ],
   EXPANDED_METRIC_GROUPS: [
     [
       {
@@ -261,7 +302,7 @@ export const DEAL_BUDGET_DATA = {
         type: "currency",
       },
     ],
-  ] satisfies IOBudgetMetric[][],
+  ],
 };
 
 export const METRICS_DATA_MAPPING = {
@@ -273,8 +314,8 @@ export const METRICS_DATA_MAPPING = {
   "ssp-spend": "ssp_spend",
   "ssp-impressions": "ssp_impressions",
   revenue: "revenue",
-} as const;
-export const DERIVED_METRICS = new Set(["ctr"]);
+};
+export const DERIVED_METRICS = ["ctr"];
 
 export const PERFORMANCE_DATA_MAPPING = {
   package_metrics: {
@@ -368,3 +409,34 @@ export const METRICS_TYPE = [
     cardBg: "#fffbeb",
   },
 ];
+export const TIME_TYPE_OPTIONS = [
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
+  { value: "quarter", label: "Quarter" },
+  { value: "day_of_week", label: "Day of Week" },
+  { value: "range", label: "Custom Range" },
+];
+
+export const METRIC_CATEGORIES = [
+  {
+    title: "Big Happy Data",
+    options: [
+      { label: "Impressions", value: "impressions", color: "#2e3563" },
+      { label: "Clicks", value: "clicks", color: "#c9a227" },
+      { label: "QR Clicks", value: "qr-clicks", color: "#8b6914" },
+      { label: "CTR", value: "ctr", color: "#f5c842" },
+      { label: "VCR", value: "vcr", color: "#7bc67e" },
+      { label: "Time Spent", value: "time-spent", color: "#4a90e2" },
+    ],
+  },
+  {
+    title: "Third Party Data",
+    options: [
+      { label: "SSP Spend", value: "ssp-spend", color: "#b8b8b8" },
+      { label: "SSP Impressions", value: "ssp-impressions", color: "#4a5568" },
+      { label: "Revenue", value: "revenue", color: "#1a2744" },
+    ],
+  },
+];
+
+export const DEFAULT_METRICS = ["impressions", "ctr"];

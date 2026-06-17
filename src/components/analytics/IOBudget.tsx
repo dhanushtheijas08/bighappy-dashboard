@@ -16,7 +16,7 @@ export const IOBudget = () => {
     >
       <div
         className={cn(
-          "mt-10 flex flex-col gap-10 sm:mt-12 sm:gap-12",
+          "mt-10 flex flex-col gap-10 sm:mt-0 sm:gap-3",
           isExpanded && "mt-0 gap-2",
         )}
       >

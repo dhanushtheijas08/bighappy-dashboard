@@ -1,6 +1,6 @@
 import { ChartNoAxesColumnDecreasingIcon, EyeIcon } from "lucide-react";
 import { TrendIndicator } from "./TrendIndicator";
-import { Card, CardContent, CardHeader, CardTitle } from "../Card";
+import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
 import { IMPRESSIONSDATA } from "../../lib/conts";
 import { formatNumber } from "../../lib/utils";
 import { IconBadge } from "./IconBadge";
@@ -12,8 +12,13 @@ export const ImpressionsCard = () => {
         <IconBadge>
           <EyeIcon className="size-4 text-[#1b7a3e]" strokeWidth={2.5} />
         </IconBadge>
-        <CardTitle className="mr-auto text-sm sm:text-base">Impressions</CardTitle>
-        <TrendIndicator value={IMPRESSIONSDATA.TREND} className="text-xs sm:text-sm" />
+        <CardTitle className="mr-auto text-sm sm:text-base">
+          Impressions
+        </CardTitle>
+        <TrendIndicator
+          value={IMPRESSIONSDATA.TREND}
+          className="text-xs sm:text-sm"
+        />
       </CardHeader>
       <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
         <div className="flex flex-wrap items-center gap-2">

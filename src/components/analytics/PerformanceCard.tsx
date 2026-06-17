@@ -1,7 +1,7 @@
 import { ActivityIcon, ChartNoAxesColumnDecreasingIcon } from "lucide-react";
 import { PerformanceMetric } from "./PerformanceMetric";
 import { TrendIndicator } from "./TrendIndicator";
-import { Card, CardContent, CardHeader, CardTitle } from "../Card";
+import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
 import { IconBadge } from "./IconBadge";
 import { PERFORMANCE_DATA } from "../../lib/conts";
 
@@ -12,7 +12,9 @@ export const PerformanceCard = () => {
         <IconBadge>
           <ActivityIcon className="size-4 text-[#2e3563]" strokeWidth={2.5} />
         </IconBadge>
-        <CardTitle className="mr-auto text-sm sm:text-base">Performance</CardTitle>
+        <CardTitle className="mr-auto text-sm sm:text-base">
+          Performance
+        </CardTitle>
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -24,7 +26,10 @@ export const PerformanceCard = () => {
               strokeWidth={4.5}
             />
           </button>
-          <TrendIndicator value={PERFORMANCE_DATA.TREND} className="text-xs sm:text-sm" />
+          <TrendIndicator
+            value={PERFORMANCE_DATA.TREND}
+            className="text-xs sm:text-sm"
+          />
         </div>
       </CardHeader>
       {PERFORMANCE_DATA.METRICS && (

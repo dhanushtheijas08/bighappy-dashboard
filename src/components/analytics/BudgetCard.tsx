@@ -1,5 +1,5 @@
 import { ChartPieIcon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "../Card";
+import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
 import { FilterChip } from "./FilterChip";
 import { IconBadge } from "./IconBadge";
 

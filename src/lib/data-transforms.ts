@@ -1,12 +1,11 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useSearchParams } from "react-router-dom";
 import {
   METRICS_DATA_MAPPING,
   METRICS_TYPE,
   PERFORMANCE_DATA_MAPPING,
-} from "../../../lib/conts";
+} from "./conts";
+import { usePerformanceContext } from "../context/usePerformanceContext";
 
-import data from "../../../data/test.json";
 import {
   endOfDay,
   format,
@@ -19,9 +18,99 @@ import {
   parseISO,
   startOfDay,
 } from "date-fns";
-import type { ChartDataPoint, ChartMetricConfig, TimeType } from "./types";
+import type {
+  AggregatedMetric,
+  ChartDataPoint,
+  ChartMetricConfig,
+  DimensionFilter,
+  DimensionKey,
+  FormatItem,
+  MetricRow,
+  MetricType,
+  PackageItem,
+  PerformanceDataSet,
+  PlacementItem,
+  CreativeItem,
+  TargetingItem,
+  PerformanceFilters,
+  TimeType,
+} from "../components/performance-analytics/types";
 
-export const isDateBetween = (
+type MetricsEntity =
+  | PackageItem
+  | PlacementItem
+  | CreativeItem
+  | TargetingItem
+  | FormatItem;
+
+type MetricConfig = {
+  name: string;
+  label: string;
+  type: MetricType;
+  color: string;
+  cardBg: string;
+};
+
+type DimensionConfig = {
+  dimensionKey: DimensionKey;
+  nameField: string;
+  idField: string;
+  paramKey: string;
+};
+
+const METRIC_KEY_MAP: Record<string, string> = METRICS_DATA_MAPPING;
+const toMetricType = (value: string): MetricType => {
+  return value === "percentage" ? "percentage" : "number";
+};
+const METRIC_CONFIGS: MetricConfig[] = METRICS_TYPE.map((metric) => ({
+  name: metric.name,
+  label: metric.label,
+  type: toMetricType(metric.type),
+  color: metric.color,
+  cardBg: metric.cardBg,
+}));
+const DIMENSION_CONFIGS: DimensionConfig[] = [
+  {
+    dimensionKey: "package_metrics",
+    nameField: PERFORMANCE_DATA_MAPPING.package_metrics.name,
+    idField: PERFORMANCE_DATA_MAPPING.package_metrics.id,
+    paramKey: PERFORMANCE_DATA_MAPPING.package_metrics.paramKey,
+  },
+  {
+    dimensionKey: "placement_metrics",
+    nameField: PERFORMANCE_DATA_MAPPING.placement_metrics.name,
+    idField: PERFORMANCE_DATA_MAPPING.placement_metrics.id,
+    paramKey: PERFORMANCE_DATA_MAPPING.placement_metrics.paramKey,
+  },
+  {
+    dimensionKey: "creative_metrics",
+    nameField: PERFORMANCE_DATA_MAPPING.creative_metrics.name,
+    idField: PERFORMANCE_DATA_MAPPING.creative_metrics.id,
+    paramKey: PERFORMANCE_DATA_MAPPING.creative_metrics.paramKey,
+  },
+  {
+    dimensionKey: "targeting_metrics",
+    nameField: PERFORMANCE_DATA_MAPPING.targeting_metrics.name,
+    idField: PERFORMANCE_DATA_MAPPING.targeting_metrics.id,
+    paramKey: PERFORMANCE_DATA_MAPPING.targeting_metrics.paramKey,
+  },
+  {
+    dimensionKey: "format_metrics",
+    nameField: PERFORMANCE_DATA_MAPPING.format_metrics.name,
+    idField: PERFORMANCE_DATA_MAPPING.format_metrics.id,
+    paramKey: PERFORMANCE_DATA_MAPPING.format_metrics.paramKey,
+  },
+];
+
+const DIMENSION_KEYS: DimensionKey[] = [
+  "package_metrics",
+  "placement_metrics",
+  "creative_metrics",
+  "targeting_metrics",
+  "format_metrics",
+];
+
+const isDateBetween = (
   from: string | null | undefined,
   to: string | null | undefined,
   targetDate: string,
@@ -44,50 +133,29 @@ export const isDateBetween = (
   return !isAfter(target, endOfDay(parseISO(to!)));
 };
 
-type DimensionFilter = {
-  dimensionKey: keyof typeof PERFORMANCE_DATA_MAPPING;
-  selectedIds: string[];
-};
-
-export const parseDimensionFilter = (
+const parseDimensionFilter = (
   searchParams: URLSearchParams,
 ): DimensionFilter | null => {
-  for (const [dimensionKey, mapping] of Object.entries(
-    PERFORMANCE_DATA_MAPPING,
-  ) as [
-    keyof typeof PERFORMANCE_DATA_MAPPING,
-    (typeof PERFORMANCE_DATA_MAPPING)[keyof typeof PERFORMANCE_DATA_MAPPING],
-  ][]) {
+  for (const config of DIMENSION_CONFIGS) {
     const selectedIds =
-      searchParams.get(mapping.paramKey)?.split(",").filter(Boolean) ?? [];
+      searchParams.get(config.paramKey)?.split(",").filter(Boolean) ?? [];
 
     if (selectedIds.length > 0) {
-      return { dimensionKey, selectedIds };
+      return { dimensionKey: config.dimensionKey, selectedIds };
     }
   }
 
   return null;
 };
 
-type AggregatedMetric = {
-  name: string;
-  label: string;
-  value: number;
-  type: "number" | "percentage";
-  color: string;
-  cardBg: string;
+const getMetricConfig = (metricKey: string) => {
+  return METRIC_CONFIGS.find((metric) => {
+    const mappedMetricName = METRIC_KEY_MAP[metric.name];
+    return metric.name === metricKey || mappedMetricName === metricKey;
+  });
 };
 
-export const getMetricConfig = (metricKey: string) => {
-  return METRICS_TYPE.find(
-    (metric) =>
-      metric.name === metricKey ||
-      METRICS_DATA_MAPPING[metric.name as keyof typeof METRICS_DATA_MAPPING] ===
-        metricKey,
-  );
-};
-
-export const getChartMetricConfigs = (
+const getChartMetricConfigs = (
   metricsFilter: string[],
 ): ChartMetricConfig[] => {
   return metricsFilter.map((metricKey) => {
@@ -101,20 +169,22 @@ export const getChartMetricConfigs = (
   });
 };
 
-const VALID_TIME_TYPES = new Set<TimeType>([
-  "week",
-  "month",
-  "quarter",
-  "day_of_week",
-  "range",
-]);
+const isValidTimeType = (value: string): value is TimeType => {
+  return (
+    value === "week" ||
+    value === "month" ||
+    value === "quarter" ||
+    value === "day_of_week" ||
+    value === "range"
+  );
+};
 
-export const parseTimePeriod = (
+const parseTimePeriod = (
   raw: string | null,
   hasDateRange: boolean,
 ): TimeType => {
-  if (raw && VALID_TIME_TYPES.has(raw as TimeType)) {
-    return raw as TimeType;
+  if (raw && isValidTimeType(raw)) {
+    return raw;
   }
   if (hasDateRange) {
     return "range";
@@ -185,34 +255,56 @@ type FlatMetricRow = {
   values: Record<string, number>;
 };
 
+const getEntityName = (entity: MetricsEntity) => {
+  if ("package_name" in entity) return String(entity.package_name);
+  if ("placement_name" in entity) return String(entity.placement_name);
+  if ("creative_name" in entity) return String(entity.creative_name);
+  if ("targeting_applied" in entity) return String(entity.targeting_applied);
+  return String(entity.format);
+};
+
+const getCollectionByDimension = (
+  data: PerformanceDataSet,
+  dimensionKey: DimensionKey,
+): MetricsEntity[] => {
+  if (dimensionKey === "package_metrics") return data.package_metrics;
+  if (dimensionKey === "placement_metrics") return data.placement_metrics;
+  if (dimensionKey === "creative_metrics") return data.creative_metrics;
+  if (dimensionKey === "targeting_metrics") return data.targeting_metrics;
+  return data.format_metrics;
+};
+
+const getEntityId = (entity: MetricsEntity) => {
+  if ("package_id" in entity) return String(entity.package_id);
+  if ("placement_id" in entity) return String(entity.placement_id);
+  if ("creative_id" in entity) return String(entity.creative_id);
+  if ("targeting_applied" in entity) return String(entity.targeting_applied);
+  return String(entity.format);
+};
+
 const flattenEntityRows = (
-  filteredData: ReturnType<typeof filterPerformanceData>,
+  filteredData: PerformanceDataSet,
   dimensionFilter: DimensionFilter | null,
 ): FlatMetricRow[] => {
   const collectionKeys = dimensionFilter
     ? [dimensionFilter.dimensionKey]
-    : (Object.keys(
-        PERFORMANCE_DATA_MAPPING,
-      ) as (keyof typeof PERFORMANCE_DATA_MAPPING)[]);
+    : DIMENSION_KEYS;
 
   return collectionKeys.flatMap((collectionKey) => {
-    const mapping = PERFORMANCE_DATA_MAPPING[collectionKey];
-    const entities = filteredData[collectionKey] ?? [];
+    const entities = getCollectionByDimension(filteredData, collectionKey);
 
     return entities.flatMap((entity) => {
-      const entityName = String(entity[mapping.name] ?? "Unknown");
+      const entityName = getEntityName(entity);
 
-      return (entity.metrics as Record<string, string | number>[]).map(
-        (row) => ({
-          entityName,
-          date: String(row.date),
-          values: Object.fromEntries(
-            Object.entries(row)
-              .filter(([key]) => key !== "date")
-              .map(([key, value]) => [key, Number(value)]),
-          ),
-        }),
-      );
+      return entity.metrics.map((row) => ({
+        entityName,
+        date: String(row.date),
+        values: Object.fromEntries(
+          Object.entries(row)
+            .filter(([key]) => key !== "date")
+            .map(([key, value]) => [key, Number(value)]),
+        ),
+      }));
     });
   });
 };
@@ -270,8 +362,8 @@ const aggregateBucketValues = (
   return result;
 };
 
-export const buildChartData = (
-  filteredData: ReturnType<typeof filterPerformanceData>,
+const buildChartData = (
+  filteredData: PerformanceDataSet,
   timeType: TimeType,
   metricsFilter: string[],
   dimensionFilter: DimensionFilter | null,
@@ -345,7 +437,7 @@ export const formatSummaryValue = (
 };
 
 const aggregateMetrics = (
-  rows: Record<string, string | number>[],
+  rows: MetricRow[],
   metricsFilter: string[],
 ): AggregatedMetric[] => {
   if (rows.length === 0 || metricsFilter.length === 0) return [];
@@ -377,74 +469,67 @@ const aggregateMetrics = (
   });
 };
 
-export const buildSummaryMetrics = (
-  filteredData: ReturnType<typeof filterPerformanceData>,
+const buildSummaryMetrics = (
+  filteredData: PerformanceDataSet,
   metricsFilter: string[],
   dimensionFilter: DimensionFilter | null,
 ): AggregatedMetric[] => {
   const collectionKeys = dimensionFilter
     ? [dimensionFilter.dimensionKey]
-    : (Object.keys(
-        PERFORMANCE_DATA_MAPPING,
-      ) as (keyof typeof PERFORMANCE_DATA_MAPPING)[]);
+    : DIMENSION_KEYS;
 
   const allRows = collectionKeys.flatMap((collectionKey) => {
-    const entities = filteredData[collectionKey] ?? [];
-
-    return entities.flatMap(
-      (entity) => entity.metrics as Record<string, string | number>[],
-    );
+    const entities = getCollectionByDimension(filteredData, collectionKey);
+    return entities.flatMap((entity) => entity.metrics);
   });
 
   return aggregateMetrics(allRows, metricsFilter);
 };
 
-export const filterMetricsCollection = (
-  data: any[],
-  filters: FilterType,
-  entityFilter?: { idField: string; selectedIds: string[] },
+const filterMetricsCollection = (
+  data: MetricsEntity[],
+  filters: PerformanceFilters,
+  entityFilter?: { dimensionKey: DimensionKey; selectedIds: string[] },
 ) => {
-  const result: any[] = [];
+  const result: MetricsEntity[] = [];
   const applyDateFilter = Boolean(filters.from || filters.to);
 
-  data.forEach((metric: Record<string, any>) => {
+  data.forEach((metric) => {
     if (entityFilter) {
-      const entityId = String(metric[entityFilter.idField]);
+      const entityId = getEntityId(metric);
       if (!entityFilter.selectedIds.includes(entityId)) {
         return;
       }
     }
 
-    const filteredRows = metric.metrics.filter(
-      (row: Record<string, string>) => {
-        if (!applyDateFilter) return true;
-        return isDateBetween(filters.from, filters.to, row["date"]);
-      },
-    );
+    const filteredRows = metric.metrics.filter((row) => {
+      if (!applyDateFilter) return true;
+      return isDateBetween(filters.from, filters.to, String(row.date));
+    });
 
-    const tempVal = filteredRows.map((row: Record<string, string | number>) => {
-      const vals: Record<string, string | number> = { date: row["date"] };
+    const tempVal = filteredRows.map((row) => {
+      const vals: MetricRow = { date: String(row.date) };
 
       filters.metricsFilter.forEach((metricKey) => {
         if (metricKey === "ctr") {
-          const impressions = Number(row["impressions"] ?? 0);
+          const impressions = Number(row.impressions ?? 0);
 
-          vals["ctr"] =
+          vals.ctr =
             impressions > 0
               ? Number(
                   (
-                    ((Number(row["clicks"]) + Number(row["qr_clicks"])) /
+                    ((Number(row.clicks ?? 0) + Number(row.qr_clicks ?? 0)) /
                       impressions) *
                     100
                   ).toFixed(2),
                 )
               : 0;
 
-          vals["impressions"] = impressions;
-          vals["clicks"] = Number(row["clicks"] ?? 0);
-          vals["qr_clicks"] = Number(row["qr_clicks"] ?? 0);
+          vals.impressions = impressions;
+          vals.clicks = Number(row.clicks ?? 0);
+          vals.qr_clicks = Number(row.qr_clicks ?? 0);
         } else {
-          vals[metricKey] = row[metricKey];
+          vals[metricKey] = Number(row[metricKey] ?? 0);
         }
       });
 
@@ -463,17 +548,13 @@ export const filterMetricsCollection = (
   return result;
 };
 
-type FilterType = {
-  metricsFilter: string[];
-  from: string | null;
-  to: string | null;
-  dimensionFilter: DimensionFilter | null;
-};
-
-export function filterPerformanceData(data: any, filters: FilterType) {
+const filterPerformanceData = (
+  data: PerformanceDataSet,
+  filters: PerformanceFilters,
+): PerformanceDataSet => {
   const filterCollection = (
-    dimensionKey: keyof typeof PERFORMANCE_DATA_MAPPING,
-    collection: any[],
+    dimensionKey: DimensionKey,
+    collection: MetricsEntity[],
   ) => {
     if (
       filters.dimensionFilter &&
@@ -484,7 +565,7 @@ export function filterPerformanceData(data: any, filters: FilterType) {
 
     const entityFilter = filters.dimensionFilter
       ? {
-          idField: PERFORMANCE_DATA_MAPPING[dimensionKey].id,
+          dimensionKey,
           selectedIds: filters.dimensionFilter.selectedIds,
         }
       : undefined;
@@ -492,26 +573,54 @@ export function filterPerformanceData(data: any, filters: FilterType) {
     return filterMetricsCollection(collection, filters, entityFilter);
   };
 
+  const packageMetrics = filterCollection(
+    "package_metrics",
+    data.package_metrics,
+  );
+  const placementMetrics = filterCollection(
+    "placement_metrics",
+    data.placement_metrics,
+  );
+  const creativeMetrics = filterCollection(
+    "creative_metrics",
+    data.creative_metrics,
+  );
+  const targetingMetrics = filterCollection(
+    "targeting_metrics",
+    data.targeting_metrics,
+  );
+  const formatMetrics = filterCollection("format_metrics", data.format_metrics);
+
   return {
-    package_metrics: filterCollection("package_metrics", data.package_metrics),
-    placement_metrics: filterCollection(
-      "placement_metrics",
-      data.placement_metrics,
+    package_metrics: packageMetrics.filter(
+      (item): item is PackageItem => "package_id" in item,
     ),
-    creative_metrics: filterCollection(
-      "creative_metrics",
-      data.creative_metrics,
+    placement_metrics: placementMetrics.filter(
+      (item): item is PlacementItem => "placement_id" in item,
     ),
-    targeting_metrics: filterCollection(
-      "targeting_metrics",
-      data.targeting_metrics,
+    creative_metrics: creativeMetrics.filter(
+      (item): item is CreativeItem => "creative_id" in item,
     ),
-    format_metrics: filterCollection("format_metrics", data.format_metrics),
+    targeting_metrics: targetingMetrics.filter(
+      (item): item is TargetingItem => "targeting_applied" in item,
+    ),
+    format_metrics: formatMetrics.filter(
+      (item): item is FormatItem => "format" in item,
+    ),
   };
-}
+};
+
+const EMPTY_FILTERED_DATA: PerformanceDataSet = {
+  package_metrics: [],
+  placement_metrics: [],
+  creative_metrics: [],
+  targeting_metrics: [],
+  format_metrics: [],
+};
 
 export const useValues = () => {
   const [searchParams] = useSearchParams();
+  const { performanceData, isLoading, error } = usePerformanceContext();
   const selectedMetrics = searchParams.get("metrics")?.split(",") ?? [
     "impressions",
     "ctr",
@@ -523,25 +632,25 @@ export const useValues = () => {
   const dimensionFilter = parseDimensionFilter(searchParams);
 
   const metricsVal = selectedMetrics.map((val) =>
-    val === "ctr"
-      ? "ctr"
-      : METRICS_DATA_MAPPING[val as keyof typeof METRICS_DATA_MAPPING],
+    val === "ctr" ? "ctr" : (METRIC_KEY_MAP[val] ?? val),
   );
 
-  const newVal = filterPerformanceData(data.data, {
-    metricsFilter: metricsVal,
-    from,
-    to,
-    dimensionFilter,
-  });
+  const newVal = performanceData
+    ? filterPerformanceData(performanceData, {
+        metricsFilter: metricsVal,
+        from,
+        to,
+        dimensionFilter,
+      })
+    : EMPTY_FILTERED_DATA;
 
-  const summaryMetrics = buildSummaryMetrics(
-    newVal,
-    metricsVal,
-    dimensionFilter,
-  );
+  const summaryMetrics = performanceData
+    ? buildSummaryMetrics(newVal, metricsVal, dimensionFilter)
+    : [];
 
-  const chartData = buildChartData(newVal, period, metricsVal, dimensionFilter);
+  const chartData = performanceData
+    ? buildChartData(newVal, period, metricsVal, dimensionFilter)
+    : [];
 
   const chartMetricConfigs = getChartMetricConfigs(metricsVal);
 
@@ -551,6 +660,9 @@ export const useValues = () => {
     summaryMetrics,
     chartData,
     chartMetricConfigs,
+    dimensionFilter,
     period,
+    isLoading,
+    error,
   };
 };

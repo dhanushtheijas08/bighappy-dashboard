@@ -1,5 +1,5 @@
 import { ChartNoAxesColumnDecreasingIcon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "../Card";
+import { Card, CardContent, CardHeader, CardTitle } from "../common/Card";
 import { IconBadge } from "./IconBadge";
 import { DELIVERY_DATA } from "../../lib/conts";
 import { DeliveryChart } from "./DeliveryChart";

@@ -1,36 +1,27 @@
 import { useSearchParams } from "react-router-dom";
 import { ChevronDownIcon } from "lucide-react";
 import { DateRangePicker } from "./DateRangePicker";
-import type { TimeType } from "./utils/types";
-
-const TIME_TYPE_OPTIONS: { value: TimeType; label: string }[] = [
-  { value: "week", label: "Week" },
-  { value: "month", label: "Month" },
-  { value: "quarter", label: "Quarter" },
-  { value: "day_of_week", label: "Day of Week" },
-  { value: "range", label: "Custom Range" },
-];
+import type { TimeType } from "./types";
+import { TIME_TYPE_OPTIONS } from "../../lib/conts";
+import { sortDateRange } from "../../lib/utils";
 
 const VALID_TIME_TYPES = new Set(
   TIME_TYPE_OPTIONS.map((option) => option.value),
 );
 
-function parseTimeType(raw: string | null, hasDateRange: boolean): TimeType {
-  if (raw && VALID_TIME_TYPES.has(raw as TimeType)) {
-    return raw as TimeType;
-  }
-  if (hasDateRange) {
-    return "range";
-  }
-  return "week";
-}
+const parseTimeType = (raw: string | null, hasDateRange: boolean): TimeType => {
+  if (raw && VALID_TIME_TYPES.has(raw as TimeType)) return raw as TimeType;
+  return hasDateRange ? "range" : "week";
+};
 
-function sortDateRange(from: string, to: string): { from: string; to: string } {
-  if (from <= to) {
-    return { from, to };
-  }
-  return { from: to, to: from };
-}
+const setDateParam = (
+  params: URLSearchParams,
+  key: "from" | "to",
+  value: string,
+) => {
+  if (value) params.set(key, value);
+  else params.delete(key);
+};
 
 export const TimeFilter = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,48 +30,52 @@ export const TimeFilter = () => {
   const hasDateRange = Boolean(from || to);
   const timeType = parseTimeType(searchParams.get("period"), hasDateRange);
 
-  const handlePeriodChange = (value: TimeType) => {
+  const updateSearchParams = (updater: (next: URLSearchParams) => void) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
+      updater(next);
+      return next;
+    });
+  };
+
+  const applyDateRange = (
+    next: URLSearchParams,
+    nextFrom: string,
+    nextTo: string,
+  ) => {
+    setDateParam(next, "from", nextFrom);
+    setDateParam(next, "to", nextTo);
+
+    if (!nextFrom || !nextTo) return;
+
+    const sortedRange = sortDateRange(nextFrom, nextTo);
+    next.set("from", sortedRange.from);
+    next.set("to", sortedRange.to);
+  };
+
+  const handlePeriodChange = (value: TimeType) => {
+    updateSearchParams((next) => {
       next.set("period", value);
 
       if (value !== "range") {
         next.delete("from");
         next.delete("to");
       }
-
-      return next;
     });
   };
 
   const handleRangeChange = (nextFrom: string, nextTo: string) => {
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
+    updateSearchParams((next) => {
       next.set("period", "range");
-
-      if (nextFrom) next.set("from", nextFrom);
-      else next.delete("from");
-
-      if (nextTo) next.set("to", nextTo);
-      else next.delete("to");
-
-      if (nextFrom && nextTo) {
-        const sorted = sortDateRange(nextFrom, nextTo);
-        next.set("from", sorted.from);
-        next.set("to", sorted.to);
-      }
-
-      return next;
+      applyDateRange(next, nextFrom, nextTo);
     });
   };
 
   const handleRangeClear = () => {
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
+    updateSearchParams((next) => {
       next.set("period", "range");
       next.delete("from");
       next.delete("to");
-      return next;
     });
   };
 
