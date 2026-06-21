@@ -63,3 +63,26 @@ When the app loads, the user can navigate and analyze campaign performance in th
 - View summaries and trend charts.
 - Export performance insights.
 
+## Project Structure (Short)
+
+```text
+interview-project/
+├── src/
+│   ├── components/
+│   │   ├── analytics/
+│   │   ├── common/
+│   │   ├── deals/
+│   │   └── performance-analytics/
+│   ├── context/
+│   ├── data/
+│   ├── lib/
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig*.json
+└── README.md
+```
+
